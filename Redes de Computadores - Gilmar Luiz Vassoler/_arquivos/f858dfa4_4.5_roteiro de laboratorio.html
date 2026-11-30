@@ -1,0 +1,581 @@
+<!DOCTYPE html><html><head>
+      <title>4.5_roteiro de laboratorio</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="roteiro-de-laboratório--aula-módulo-45">Roteiro de Laboratório – Aula módulo 4.5 </h1>
+<h2 id="dhcp-natpat-e-endereçamento-privado-rfc-1918-na-prática-com-linux-network-namespaces">DHCP, NAT/PAT e Endereçamento Privado (RFC 1918) na Prática com Linux Network Namespaces </h2>
+<h3 id="ficha-técnica">Ficha Técnica </h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disciplina</strong></td>
+<td>Redes de Computadores</td>
+</tr>
+<tr>
+<td><strong>Curso</strong></td>
+<td>Bacharelado em Sistemas de Informação – 5º semestre</td>
+</tr>
+<tr>
+<td><strong>Duração máxima</strong></td>
+<td>100 minutos</td>
+</tr>
+<tr>
+<td><strong>Modalidade</strong></td>
+<td>Presencial – Laboratório de Informática (duplas)</td>
+</tr>
+<tr>
+<td><strong>Ambiente</strong></td>
+<td>Desktops com Windows 11 + WSL2 (Ubuntu 24.04) + acesso à Internet</td>
+</tr>
+<tr>
+<td><strong>Ferramentas</strong></td>
+<td><code>ip</code>, <code>dnsmasq</code>, <code>dhclient</code>, <code>nftables</code>, <code>conntrack</code>, <code>tcpdump</code>, <code>nc</code>, <code>curl</code>, <code>python3</code></td>
+</tr>
+<tr>
+<td><strong>Entregável</strong></td>
+<td>Relatório curto com as tabelas e respostas marcadas com 📝</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="1-objetivos-de-aprendizagem">1. Objetivos de Aprendizagem </h2>
+<p>Ao final do laboratório, o aluno será capaz de:</p>
+<ol>
+<li>Classificar endereços IPv4 como privados (RFC 1918), CGNAT (100.64.0.0/10) ou públicos, e identificar na prática onde o NAT ocorre no próprio computador.</li>
+<li>Observar e interpretar, em captura de pacotes, as quatro mensagens do <strong>DHCP (DORA)</strong>, as portas UDP 67/68 e a renovação do <em>lease</em> em T1 = 50 %.</li>
+<li>Demonstrar que pacotes com IP de origem privado <strong>não retornam</strong> sem tradução.</li>
+<li>Configurar <strong>PAT (masquerade)</strong> e ler a <strong>Tabela NAT</strong> (conntrack), resolvendo a colisão de portas idênticas (mesmo problema do exercício em sala: Host A <code>10.0.0.15:50000</code> e Host B <code>10.0.0.25:50000</code> → servidor <code>203.0.113.80:80</code>, roteador <code>198.51.100.1</code>).</li>
+<li>Evidenciar a quebra do princípio fim-a-fim e corrigi-la com <strong>Port Forwarding (DNAT)</strong>.</li>
+</ol>
+<hr>
+<h2 id="2-cronograma-100-min">2. Cronograma (100 min) </h2>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Atividade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parte 0</td>
+<td>Preparação e verificação do ambiente WSL</td>
+</tr>
+<tr>
+<td>Parte 1</td>
+<td>RFC 1918 e NAT no seu próprio computador</td>
+</tr>
+<tr>
+<td>Parte 2</td>
+<td>Construção da rede virtual (roteador, 2 hosts, servidor)</td>
+</tr>
+<tr>
+<td>Parte 3</td>
+<td>DHCP: ciclo DORA, <em>lease</em> e renovação</td>
+</tr>
+<tr>
+<td>Parte 4</td>
+<td>O problema: acesso à "Internet" sem NAT</td>
+</tr>
+<tr>
+<td>Parte 5</td>
+<td>PAT: tabela NAT e colisão de portas</td>
+</tr>
+<tr>
+<td>Parte 6</td>
+<td>Limites do NAT: fim-a-fim e Port Forwarding</td>
+</tr>
+<tr>
+<td>Parte 7</td>
+<td>Limpeza do ambiente, síntese e entrega do relatório</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Dica de organização:</strong> abra o Windows Terminal com <strong>4 abas</strong> de Ubuntu e nomeie-as: <code>CTRL</code> (comandos gerais), <code>CAP</code> (capturas), <code>SRV</code> (servidor web) e <code>HOST</code> (comandos nos hosts). Os comandos usam <code>sudo</code>; a senha do WSL deve estar disponível aos alunos.</p>
+</blockquote>
+<h3 id="topologia-do-laboratório">Topologia do laboratório </h3>
+<p>Todo o laboratório roda <strong>dentro do WSL</strong>, usando <em>network namespaces</em> do Linux. Cada namespace funciona como uma máquina independente, com pilha de rede própria. Os endereços de documentação (RFC 5737) representam a "Internet".</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code> [ hostA ]  10.0.0.15 (via DHCP)  --\
+                                     \
+                                  [ br-lan 10.0.0.1/24 ]--[ rt: ROTEADOR ]--wan0 198.51.100.1 ------ srv0 203.0.113.80 [ srv: SERVIDOR WEB ]
+                                     /                      (DHCP + NAT)                  "Internet"
+ [ hostB ]  10.0.0.25 (via DHCP)  --/
+</code></pre><table>
+<thead>
+<tr>
+<th>Namespace</th>
+<th>Papel</th>
+<th>Endereço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hostA</code></td>
+<td>Cliente DHCP</td>
+<td><code>10.0.0.15</code> (reservado pelo servidor DHCP)</td>
+</tr>
+<tr>
+<td><code>hostB</code></td>
+<td>Cliente DHCP</td>
+<td><code>10.0.0.25</code> (reservado pelo servidor DHCP)</td>
+</tr>
+<tr>
+<td><code>rt</code></td>
+<td>Roteador: servidor DHCP + NAT</td>
+<td>LAN <code>10.0.0.1/24</code>, WAN <code>198.51.100.1</code></td>
+</tr>
+<tr>
+<td><code>srv</code></td>
+<td>Servidor Web remoto</td>
+<td><code>203.0.113.80</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="parte-0--preparação-do-ambiente-0000--1000">Parte 0 – Preparação do Ambiente (00:00 – 10:00) </h2>
+<h3 id="01-verificar-o-wsl">0.1 Verificar o WSL </h3>
+<p>No PowerShell (Windows) confirme a versão e abra o Ubuntu:</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>wsl <span class="token operator">--</span>version
+wsl <span class="token operator">-</span>l <span class="token operator">-</span>v
+</code></pre><p>Dentro do Ubuntu 24.04:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>lsb_release <span class="token parameter variable">-d</span>
+<span class="token function">uname</span> <span class="token parameter variable">-r</span>
+</code></pre><h3 id="02-instalar-os-pacotes-se-ainda-não-estiverem-instalados">0.2 Instalar os pacotes (se ainda não estiverem instalados) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">apt</span> update
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token parameter variable">-y</span> dnsmasq tcpdump conntrack nftables isc-dhcp-client netcat-openbsd <span class="token function">traceroute</span> <span class="token function">curl</span> python3 iproute2
+<span class="token comment"># O dnsmasq pode iniciar como serviço do sistema; desative-o (ignore erros):</span>
+<span class="token function">sudo</span> systemctl disable <span class="token parameter variable">--now</span> dnsmasq <span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+</code></pre><h3 id="03-testar-os-recursos-do-kernel">0.3 Testar os recursos do kernel </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token function">add</span> teste <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> <span class="token function">ip</span> netns del teste <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">echo</span> <span class="token string">"netns OK"</span>
+<span class="token function">sudo</span> nft list ruleset <span class="token operator">&gt;</span> /dev/null <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">echo</span> <span class="token string">"nftables OK"</span>
+<span class="token function">mkdir</span> <span class="token parameter variable">-p</span> /tmp/lab20 <span class="token operator">&amp;&amp;</span> <span class="token function">chmod</span> <span class="token number">777</span> /tmp/lab20
+</code></pre><blockquote>
+<p><strong>Se <code>nft</code> falhar:</strong> use o equivalente <code>iptables</code> indicado na Parte 5 (comando de <em>fallback</em>). Se <code>netns</code> falhar, avise o professor.</p>
+</blockquote>
+<p>📝 <strong>Q0.</strong> Registre no relatório: versão do kernel (<code>uname -r</code>) e a versão do Ubuntu.</p>
+<hr>
+<h2 id="parte-1--rfc-1918-e-nat-no-seu-próprio-computador-1000--2000">Parte 1 – RFC 1918 e NAT no Seu Próprio Computador (10:00 – 20:00) </h2>
+<p>O WSL2 normalmente usa um modo de rede que já aplica NAT entre o Linux e o Windows. Vamos descobrir isso.</p>
+<h3 id="11-coletar-evidências">1.1 Coletar evidências </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ip</span> <span class="token parameter variable">-4</span> addr show eth0 <span class="token operator">|</span> <span class="token function">grep</span> inet
+<span class="token function">ip</span> route <span class="token operator">|</span> <span class="token function">grep</span> default
+<span class="token function">curl</span> <span class="token parameter variable">-s</span> https://api.ipify.org <span class="token punctuation">;</span> <span class="token builtin class-name">echo</span>
+<span class="token function">traceroute</span> <span class="token parameter variable">-n</span> <span class="token parameter variable">-m</span> <span class="token number">6</span> <span class="token number">8.8</span>.8.8
+</code></pre><h3 id="12-classificar-os-endereços-com-um-script">1.2 Classificar os endereços com um script </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">cat</span> <span class="token operator">&gt;</span> /tmp/lab20/classifica.py <span class="token operator">&lt;&lt;</span><span class="token string">'PYEOF'
+import ipaddress, sys
+RFC1918 = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
+CGNAT = ipaddress.ip_network("100.64.0.0/10")
+for txt in sys.argv[1:]:
+    ip = ipaddress.ip_address(txt)
+    if any(ip in n for n in RFC1918):
+        t = "PRIVADO (RFC 1918)"
+    elif ip in CGNAT:
+        t = "CGNAT (RFC 6598) - NAT do provedor"
+    else:
+        t = "outro / público"
+    print(f"{txt:&gt;16}  -&gt;  {t}")
+PYEOF</span>
+python3 /tmp/lab20/classifica.py <span class="token number">10.0</span>.0.15 <span class="token number">172.20</span>.5.9 <span class="token number">172.32</span>.0.1 <span class="token number">192.168</span>.1.15 <span class="token number">100.72</span>.1.1 <span class="token number">8.8</span>.8.8
+</code></pre><p>📝 <strong>Q1.</strong> Preencha a tabela com os valores do seu computador:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor observado</th>
+<th>Classificação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP de <code>eth0</code> no WSL</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Gateway padrão do WSL</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>IP público (<code>api.ipify.org</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1º salto do <code>traceroute</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Algum salto em <code>100.64.0.0/10</code>?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>📝 <strong>Q2.</strong> O IP de <code>eth0</code> é roteável na Internet? Quantos NATs distintos você consegue inferir entre o WSL e a Internet (WSL→Windows, roteador do laboratório, provedor/CGNAT)? Se o seu WSL estiver em modo <em>mirrored</em> (<code>.wslconfig</code>), explique o que muda.</p>
+<p>📝 <strong>Q3.</strong> Por que <code>172.32.0.1</code> <strong>não</strong> é privado, embora comece com 172?</p>
+<hr>
+<h2 id="parte-2--construção-da-rede-virtual-2000--3000">Parte 2 – Construção da Rede Virtual (20:00 – 30:00) </h2>
+<h3 id="21-criar-o-script-de-montagem">2.1 Criar o script de montagem </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">cat</span> <span class="token operator">&gt;</span> /tmp/lab20/setup.sh <span class="token operator">&lt;&lt;</span><span class="token string">'EOF'
+#!/bin/bash
+set -e
+
+# Limpeza
+for n in rt hostA hostB srv; do sudo ip netns pids $n 2&gt;/dev/null | xargs -r sudo kill; done
+sleep 1
+for n in rt hostA hostB srv; do sudo ip netns del $n; done
+ip netns list
+
+# Criando o ambiente
+for ns in rt hostA hostB srv; do ip netns add $ns; done
+
+# LAN: bridge no roteador com duas portas
+ip -n rt link add br-lan type bridge
+ip link add vethA type veth peer name pA
+ip link add vethB type veth peer name pB
+ip link set vethA netns hostA
+ip link set vethB netns hostB
+ip link set pA netns rt
+ip link set pB netns rt
+ip -n hostA link set vethA address 02:00:00:00:00:0a
+ip -n hostB link set vethB address 02:00:00:00:00:0b
+ip -n rt link set pA master br-lan
+ip -n rt link set pB master br-lan
+ip -n rt addr add 10.0.0.1/24 dev br-lan
+
+# WAN: enlace entre o roteador e o servidor remoto
+ip link add wan0 type veth peer name srv0
+ip link set wan0 netns rt
+ip link set srv0 netns srv
+ip -n rt addr add 198.51.100.1/32 dev wan0
+ip -n srv addr add 203.0.113.80/32 dev srv0
+
+# # Ativar interfaces
+for n in rt hostA hostB srv; do ip -n $n link set lo up; done
+ip -n hostA link set vethA up
+ip -n hostB link set vethB up
+for i in pA pB br-lan wan0; do ip -n rt link set $i up; done
+ip -n srv link set srv0 up
+
+# # Roteador encaminha pacotes
+ip netns exec rt sysctl -qw net.ipv4.ip_forward=1
+
+# Cria a tabela de rotas entre o roteador e o servidor remoto
+ip -n rt route add 203.0.113.80/32 dev wan0
+ip -n srv route add 198.51.100.1/32 dev srv0
+
+# Pagina do servidor
+mkdir -p /tmp/lab20/www
+echo "Ola! Eu sou o servidor 203.0.113.80" &gt; /tmp/lab20/www/index.html
+echo "Rede virtual criada."
+EOF</span>
+
+<span class="token function">sudo</span> <span class="token function">bash</span> /tmp/lab20/setup.sh
+</code></pre><h3 id="22-verificar">2.2 Verificar </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ip</span> netns list
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt <span class="token function">ip</span> <span class="token parameter variable">-br</span> addr
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">ip</span> <span class="token parameter variable">-br</span> addr
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">ping</span> <span class="token parameter variable">-c</span> <span class="token number">1</span> <span class="token parameter variable">-W</span> <span class="token number">1</span> <span class="token number">10.0</span>.0.1   <span class="token comment"># deve FALHAR: hostA ainda não tem IP</span>
+</code></pre><p>📝 <strong>Q4.</strong> Por que o <code>hostA</code> ainda não consegue falar com o roteador? Qual protocolo vamos usar para resolver isso na Parte 3?</p>
+<hr>
+<h2 id="parte-3--dhcp-ciclo-dora-lease-e-renovação-3000--5500">Parte 3 – DHCP: Ciclo DORA, <em>Lease</em> e Renovação (30:00 – 55:00) </h2>
+<h3 id="31-iniciar-o-servidor-dhcp-no-roteador-aba-ctrl">3.1 Iniciar o servidor DHCP no roteador (aba <code>CTRL</code>) </h3>
+<p>Lease curto de <strong>2 minutos</strong> para observarmos a renovação em ~60 s (T1 = 50 %). Os hosts A e B têm IP reservado pelo MAC; os demais receberiam endereços de <code>10.0.0.100–150</code>.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt dnsmasq --conf-file<span class="token operator">=</span>/dev/null <span class="token parameter variable">--port</span><span class="token operator">=</span><span class="token number">0</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--interface</span><span class="token operator">=</span>br-lan --bind-interfaces --except-interface<span class="token operator">=</span>lo <span class="token punctuation">\</span>
+  --dhcp-range<span class="token operator">=</span><span class="token number">10.0</span>.0.100,10.0.0.150,255.255.255.0,2m <span class="token punctuation">\</span>
+  --dhcp-host<span class="token operator">=</span>02:00:00:00:00:0a,10.0.0.15 <span class="token punctuation">\</span>
+  --dhcp-host<span class="token operator">=</span>02:00:00:00:00:0b,10.0.0.25 <span class="token punctuation">\</span>
+  --dhcp-option<span class="token operator">=</span>option:router,10.0.0.1 <span class="token punctuation">\</span>
+  --dhcp-option<span class="token operator">=</span>option:dns-server,1.1.1.1 <span class="token punctuation">\</span>
+  --dhcp-leasefile<span class="token operator">=</span>/tmp/lab20/dnsmasq.leases <span class="token punctuation">\</span>
+  --pid-file<span class="token operator">=</span>/tmp/lab20/dnsmasq.pid <span class="token punctuation">\</span>
+  --log-dhcp --log-facility<span class="token operator">=</span>/tmp/lab20/dnsmasq.log
+</code></pre><blockquote>
+<p>O comando acima inicia o servidor <strong>dnsmasq</strong> configurado para atuar estritamente como um servidor DHCP em um laboratório de redes isolado por namespaces do Linux (netns). Aqui usamos regras específicas de concessão rápida (lease de 2 minutos) e IPs estáticos reservados para simular e analisar o comportamento do protocolo DHCP.</p>
+<p>Abaixo está a explicação detalhada de cada componente do comando, dividida por categorias lógicas:</p>
+<p><strong>1. Contexto de Namespace e Execução</strong><br>
+• sudo ip netns exec rt: Executa o comando subsequente dentro do namespace de rede chamado rt (que representa o roteador). Isso garante que o servidor DHCP interaja apenas com as interfaces e tabelas de roteamento desse ambiente isolado.<br>
+• <strong>dnsmasq</strong>: O binário do servidor. É um software leve que combina servidor DHCP, DNS e TFTP.</p>
+<p><strong>2. Comportamento Geral do Servidor</strong><br>
+• --conf-file=/dev/null: Diz ao dnsmasq para ignorar o arquivo de configuração padrão (geralmente em /etc/dnsmasq.conf). Toda a configuração será extraída exclusivamente dos argumentos passados nesta linha de comando.<br>
+• --port=0: Desativa o servidor DNS embutido do dnsmasq.</p>
+<p><strong>3. Vínculo de Interfaces</strong><br>
+• --interface=br-lan: Restringe o dnsmasq para escutar e responder a requisições DHCP apenas na interface de rede chamada br-lan.<br>
+• --bind-interfaces: Força o dnsmasq a se vincular fisicamente e escutar apenas na interface especificada (br-lan), em vez de abrir sockets em todas as interfaces do sistema (0.0.0.0). Desta forma não interferimos no ambiente operacional.<br>
+• --except-interface=lo: Garante explicitamente que o servidor não escutará na interface de loopback (lo), reforçando o isolamento.</p>
+<p><strong>4. Configurações do Escopo DHCP (Range e Lease)</strong><br>
+• --dhcp-range=10.0.0.100,10.0.0.150,255.255.255.0,2m: Define o pool de endereços dinâmicos, a máscara de sub-rede e o tempo de concessão:<br>
+• <strong>10.0.0.100,10.0.0.150</strong>: Distribui IPs dinâmicos apenas dentro desta faixa para hosts desconhecidos.<br>
+• <strong>255.255.255.0</strong>: Define a máscara de rede (/24).<br>
+• <strong>2m</strong>: Define o tempo de Lease (concessão) para 2 minutos. Como o temporizador T1 do DHCP padrão é de 50% do tempo de lease, o cliente iniciará o processo de renovação (DHCPREQUEST unicast) exatamente após ~60 segundos, permitindo visualizar a renovação rapidamente em um analisador de tráfego.</p>
+<p><strong>5. Reservas de IP Estático (IP-MAC Binding)</strong><br>
+• --dhcp-host=02:00:00:00:00:0a,10.0.0.15: Reserva estática para o <strong>Host A</strong>. Sempre que um dispositivo com o endereço MAC <strong>02:00:00:00:00:0a</strong> solicitar um IP, o dnsmasq entregará o IP fixo <strong>10.0.0.15</strong> (que está fora do pool dinâmico).<br>
+• --dhcp-host=02:00:00:00:00:0b,10.0.0.25: Reserva estática para o <strong>Host B</strong>. Associa o MAC <strong>02:00:00:00:00:0b</strong> ao endereço IP fixo <strong>10.0.0.25</strong>.</p>
+<p><strong>6. Opções DHCP (Entregues aos Clientes)</strong><br>
+• --dhcp-option=option:router,10.0.0.1: Informa aos clientes DHCP que o Gateway Padrão (Default Gateway) da rede é o IP 10.0.0.1.<br>
+• --dhcp-option=option:dns-server,1.1.1.1: Configura os clientes DHCP para utilizarem o IP 1.1.1.1 (Cloudflare) como o Servidor DNS primário.</p>
+<p><strong>7. Arquivos de Controle e Logs</strong><br>
+• --dhcp-leasefile=/tmp/lab20/dnsmasq.leases: Define o local onde o banco de dados de concessões ativas será salvo. Você pode ler esse arquivo de texto para ver quais IPs foram distribuídos, para quais MACs e quando o lease expira.<br>
+• --pid-file=/tmp/lab20/dnsmasq.pid: Grava o ID do processo (PID) do dnsmasq neste arquivo. Útil para encerrar o servidor posteriormente usando comandos como kill $(cat /tmp/lab20/dnsmasq.pid).<br>
+• --log-dhcp: Ativa o log detalhado de todas as transações DHCP (DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK). Essencial para fins de auditoria.<br>
+• --log-facility=/tmp/lab20/dnsmasq.log: Redireciona todas as mensagens de log geradas pelo dnsmasq diretamente para o arquivo /tmp/lab20/dnsmasq.log, evitando misturar com as mensagens do sistema (syslog).</p>
+</blockquote>
+<h3 id="32-script-do-cliente-dhcp">3.2 Script do cliente DHCP </h3>
+<p>O script padrão do <code>dhclient</code> altera o <code>/etc/resolv.conf</code>, que é <strong>compartilhado</strong> com o resto do WSL. Por isso usamos um script mínimo que só configura IP e rota dentro do namespace:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">cat</span> <span class="token operator">&gt;</span> /tmp/lab20/dh-script.sh <span class="token operator">&lt;&lt;</span><span class="token string">'EOF'
+#!/bin/bash
+case "$reason" in
+  BOUND|REBOOT)
+    ip addr flush dev "$interface"
+    ip addr add "$new_ip_address/$new_subnet_mask" dev "$interface"
+    [ -n "$new_routers" ] &amp;&amp; ip route replace default via "${new_routers%% *}" dev "$interface"
+    ;;
+  EXPIRE|FAIL|RELEASE|STOP)
+    ip addr flush dev "$interface" ;;
+esac
+echo "$(date +%T) $interface $reason ip=$new_ip_address mask=$new_subnet_mask gw=$new_routers dns=$new_domain_name_servers lease=$new_dhcp_lease_time" &gt;&gt; /tmp/lab20/dhclient-events.log
+exit 0
+EOF</span>
+
+<span class="token function">chmod</span> +x /tmp/lab20/dh-script.sh
+</code></pre><h3 id="33-capturar-o-dora-aba-cap--inicie-antes-do-cliente">3.3 Capturar o DORA (aba <code>CAP</code>) – inicie ANTES do cliente </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt tcpdump <span class="token parameter variable">-n</span> <span class="token parameter variable">-e</span> <span class="token parameter variable">-vv</span> <span class="token parameter variable">-i</span> br-lan <span class="token parameter variable">-w</span> /tmp/lab20/dora.pcap <span class="token string">'udp port 67 or udp port 68'</span>
+</code></pre><h3 id="34-obter-o-ip-via-dhcp-no-hosta-aba-host">3.4 Obter o IP via DHCP no hostA (aba <code>HOST</code>) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA dhclient <span class="token parameter variable">-v</span> <span class="token parameter variable">-1</span> <span class="token parameter variable">-sf</span> /tmp/lab20/dh-script.sh <span class="token punctuation">\</span>
+      <span class="token parameter variable">-lf</span> /tmp/lab20/hostA.lease <span class="token parameter variable">-pf</span> /tmp/lab20/hostA.pid vethA
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">ip</span> <span class="token parameter variable">-br</span> addr
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">ip</span> route
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">ping</span> <span class="token parameter variable">-c</span> <span class="token number">2</span> <span class="token number">10.0</span>.0.1
+</code></pre><p>Anote a hora (<code>date +%T</code>) em que o <code>hostA</code> recebeu o IP. Em seguida, repita o procedimento para o <code>hostB</code> (troque <code>hostA</code> por <code>hostB</code>, <code>vethA</code> por <code>vethB</code>, e o nome dos arquivos <code>.lease</code>/<code>.pid</code>):</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostB dhclient <span class="token parameter variable">-v</span> <span class="token parameter variable">-1</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-sf</span> /tmp/lab20/dh-script.sh <span class="token parameter variable">-lf</span> /tmp/lab20/hostB.lease <span class="token parameter variable">-pf</span> /tmp/lab20/hostB.pid vethB
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostB <span class="token function">ip</span> <span class="token parameter variable">-br</span> addr
+</code></pre><h3 id="35-analisar-a-captura-aba-cap">3.5 Analisar a captura (aba <code>CAP</code>) </h3>
+<p>Pare o <code>tcpdump</code> com <code>Ctrl+C</code> <strong>somente após</strong> a Parte 3.6 (renovação). Para ler enquanto isso, use outra aba:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>tcpdump <span class="token parameter variable">-n</span> <span class="token parameter variable">-e</span> <span class="token parameter variable">-vv</span> <span class="token parameter variable">-r</span> /tmp/lab20/dora.pcap <span class="token operator">|</span> <span class="token function">less</span> <span class="token parameter variable">-S</span>
+<span class="token function">sudo</span> <span class="token function">cat</span> /tmp/lab20/dnsmasq.log
+<span class="token function">sudo</span> <span class="token function">cat</span> /tmp/lab20/dnsmasq.leases
+<span class="token function">sudo</span> <span class="token function">cat</span> /tmp/lab20/dhclient-events.log
+</code></pre><blockquote>
+<p><strong>Opcional (Wireshark no Windows):</strong> abra o arquivo pelo caminho <code>\\wsl.localhost\Ubuntu-24.04\tmp\lab20\dora.pcap</code> e aplique o filtro <code>bootp</code>.</p>
+</blockquote>
+<p>📝 <strong>Q5.</strong> Preencha a tabela do DORA para o <code>hostA</code> (use <code>tcpdump -vv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Msg</th>
+<th>IP origem</th>
+<th>IP destino</th>
+<th>MAC destino</th>
+<th>Porta origem → destino</th>
+<th>Informações relevantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DISCOVER</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>OFFER</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>REQUEST</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ACK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>📝 <strong>Q6.</strong> Por que o DISCOVER usa origem <code>0.0.0.0</code> e destino <code>255.255.255.255</code>? Por que o REQUEST também é <em>broadcast</em>?</p>
+<p>📝 <strong>Q7.</strong> Quais opções o servidor entregou ao cliente (máscara, gateway, DNS, <em>lease time</em>)? Onde você as viu?</p>
+<h3 id="36-renovação-do-lease--60-s">3.6 Renovação do <em>lease</em> (≈ 60 s) </h3>
+<p>Enquanto aguarda, avance para a leitura de Q8. Após cerca de 1 minuto da concessão, releia a captura:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>tcpdump <span class="token parameter variable">-n</span> <span class="token parameter variable">-e</span> <span class="token parameter variable">-vv</span> <span class="token parameter variable">-r</span> /tmp/lab20/dora.pcap <span class="token operator">|</span> <span class="token function">tail</span> <span class="token parameter variable">-n</span> <span class="token number">20</span>
+<span class="token function">cat</span> /tmp/lab20/dhclient-events.log
+</code></pre><p>📝 <strong>Q8.</strong> Em qual instante (em relação ao ACK) apareceu o novo <code>DHCPREQUEST</code> do <code>hostA</code>? Ele é <em>unicast</em> ou <em>broadcast</em>? Isso confirma o valor de T1 = 50 % do <em>lease</em>?</p>
+<blockquote>
+<p><strong>Atenção:</strong> o <em>lease</em> é de 2 min. Como o <code>dhclient</code> roda em segundo plano e renova sozinho, o IP permanece válido durante o laboratório. O script mantém o IP em renovações (<code>RENEW</code>).</p>
+</blockquote>
+<p>Pare a captura (<code>Ctrl+C</code> na aba <code>CAP</code>).</p>
+<hr>
+<h2 id="parte-4--o-problema-acesso-sem-nat">Parte 4 – O Problema: Acesso Sem NAT </h2>
+<p>Ainda <strong>não</strong> configuramos NAT no roteador. O roteador encaminha pacotes, mas não altera endereços.</p>
+<h3 id="41-iniciar-o-servidor-web-remoto-aba-srv">4.1 Iniciar o servidor web remoto (aba <code>SRV</code>) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> srv python3 <span class="token parameter variable">-m</span> http.server <span class="token number">80</span> <span class="token parameter variable">--bind</span> <span class="token number">203.0</span>.113.80 <span class="token parameter variable">--directory</span> /tmp/lab20/www
+</code></pre><p>Deixe esta aba aberta: o log mostrará <strong>o IP de origem de cada requisição</strong>.</p>
+<h3 id="42-capturar-no-servidor-aba-cap">4.2 Capturar no servidor (aba <code>CAP</code>) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> srv tcpdump <span class="token parameter variable">-n</span> <span class="token parameter variable">-i</span> srv0 <span class="token string">'tcp port 80 or icmp'</span>
+</code></pre><h3 id="43-tentar-acessar-aba-host">4.3 Tentar acessar (aba <code>HOST</code>) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">curl</span> <span class="token parameter variable">-m</span> <span class="token number">5</span> <span class="token parameter variable">-sv</span> http://203.0.113.80/
+</code></pre><p>📝 <strong>Q9.</strong> O que o <code>tcpdump</code> do servidor mostrou? Qual era o IP de origem do SYN que chegou? Por que o servidor não conseguiu responder? (Relacione com a regra da RFC 1918: roteadores da Internet não encaminham essas faixas.)</p>
+<p>Pare o <code>tcpdump</code> do servidor (<code>Ctrl+C</code>), mantendo o servidor web ativo na aba <code>SRV</code>.</p>
+<hr>
+<h2 id="parte-5--pat-tabela-nat-e-colisão-de-portas">Parte 5 – PAT: Tabela NAT e Colisão de Portas </h2>
+<h3 id="51-ativar-o-nat-com-masquerade-no-roteador-aba-ctrl">5.1 Ativar o NAT com <em>masquerade</em> no roteador (aba <code>CTRL</code>) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt nft <span class="token parameter variable">-f</span> - <span class="token operator">&lt;&lt;</span><span class="token string">'EOF'
+table ip nat {
+  chain postrouting {
+    type nat hook postrouting priority 100; policy accept;
+    oifname "wan0" masquerade
+  }
+}
+EOF</span>
+
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt nft list ruleset
+</code></pre><blockquote>
+<p>O comando acima é utilizado para configurar o compartilhamento de internet (NAT/Masquerade) dentro do namespace de rede do roteador (rt). Ele faz com que o roteador atue exatamente como um roteador doméstico comum, <strong>traduzindo os IPs privados da rede interna</strong> (como os IPs 10.0.0.x recebidos via DHCP pelos hosts A e B) <strong>em um único IP público</strong> ou roteável quando eles tentarem acessar redes externas através da interface wan0.</p>
+<p>Aqui, estamos utilizando o <strong>nft (nftables)</strong>, o subsistema moderno de filtragem de pacotes e classificação do kernel Linux que substituiu o antigo iptables.</p>
+</blockquote>
+<h3 id="52-teste-simples">5.2 Teste simples </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">curl</span> <span class="token parameter variable">-m</span> <span class="token number">5</span> <span class="token parameter variable">-s</span> http://203.0.113.80/
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostB <span class="token function">curl</span> <span class="token parameter variable">-m</span> <span class="token number">5</span> <span class="token parameter variable">-s</span> http://203.0.113.80/
+</code></pre><p>Observe o log na aba <code>SRV</code>.</p>
+<p>📝 <strong>Q10.</strong> Que IP de origem o servidor registrou para as requisições de A e de B? Por que isso resolve o problema da Parte 4?</p>
+<h3 id="53-o-experimento-principal-mesma-porta-de-origem">5.3 O experimento principal: mesma porta de origem </h3>
+<p>Reproduza o exercício da Aula 20: <strong>A e B usam a mesma porta de origem 50000</strong> para o mesmo servidor.</p>
+<p><strong>Aba <code>CAP</code></strong> – capture as duas faces do roteador (LAN e WAN):</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt tcpdump <span class="token parameter variable">-n</span> <span class="token parameter variable">-l</span> <span class="token parameter variable">-i</span> any <span class="token string">'tcp port 80 and host 203.0.113.80'</span> <span class="token operator">|</span> <span class="token function">grep</span> --line-buffered <span class="token parameter variable">-E</span> <span class="token string">'br-lan|wan0'</span>
+</code></pre><p><strong>Aba <code>HOST</code></strong> – abra duas conexões TCP simultâneas e mantenha-as abertas por 120 s:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA <span class="token function">bash</span> <span class="token parameter variable">-c</span> <span class="token string">'(sleep 120) | nc -p 50000 203.0.113.80 80'</span> <span class="token operator">&amp;</span>
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostB <span class="token function">bash</span> <span class="token parameter variable">-c</span> <span class="token string">'(sleep 120) | nc -p 50000 203.0.113.80 80'</span> <span class="token operator">&amp;</span>
+</code></pre><p><strong>Aba <code>CTRL</code></strong> – leia a Tabela NAT do roteador:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt conntrack <span class="token parameter variable">-L</span> <span class="token parameter variable">-p</span> tcp
+<span class="token comment"># Alternativa, se 'conntrack' falhar:</span>
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt <span class="token function">cat</span> /proc/net/nf_conntrack
+</code></pre><blockquote>
+<p>Em cada linha do <code>conntrack</code>, a <strong>primeira</strong> tupla (<code>src=10.0.0.x sport=...</code>) é o sentido de saída; a <strong>segunda</strong> (<code>src=203.0.113.80 ... dst=198.51.100.1 dport=...</code>) é o sentido de retorno, já traduzido.</p>
+</blockquote>
+<p>📝 <strong>Q11.</strong> Preencha a Tabela NAT observada:</p>
+<table>
+<thead>
+<tr>
+<th>IP:Porta interno</th>
+<th>IP:Porta externo traduzido</th>
+<th>Destino remoto</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.15 : 50000</code></td>
+<td></td>
+<td><code>203.0.113.80 : 80</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>10.0.0.25 : 50000</code></td>
+<td></td>
+<td><code>203.0.113.80 : 80</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>📝 <strong>Q12.</strong> Qual conexão manteve a porta 50000 e qual foi remapeada? A porta escolhida para a segunda conexão foi a <code>50001</code> prevista no quadro da aula? Explique por que o roteador <strong>precisa</strong> remapear (o que aconteceria com as respostas se as duas usassem <code>198.51.100.1:50000</code>?).</p>
+<p>📝 <strong>Q13.</strong> Na captura da aba <code>CAP</code>, compare o pacote <code>br-lan In</code> com o <code>wan0 Out</code> do mesmo SYN. Quais campos mudaram e quais permaneceram? (Dica: IP origem, porta origem, IP destino, porta destino.)</p>
+<h3 id="54-efeito-de-estado-e-timeout">5.4 Efeito de estado e <em>timeout</em> </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt conntrack <span class="token parameter variable">-L</span> <span class="token parameter variable">-p</span> tcp <span class="token operator">|</span> <span class="token function">wc</span> <span class="token parameter variable">-l</span>
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt conntrack <span class="token parameter variable">-L</span> <span class="token parameter variable">-p</span> tcp <span class="token parameter variable">-o</span> extended <span class="token operator">|</span> <span class="token function">head</span> <span class="token parameter variable">-n</span> <span class="token number">3</span>
+</code></pre><p>📝 <strong>Q14.</strong> O NAT guarda estado por conexão. Quanto tempo uma conexão TCP <em>ESTABLISHED</em> ociosa permanece na tabela (campo de <em>timeout</em> da linha)? O que ocorre com uma conexão se a entrada expirar?</p>
+<p>Encerre as conexões abertas (ou aguarde o término dos 120 s):<br>
+<code>sudo ip netns pids hostA | xargs -r sudo kill</code><br>
+<code>sudo ip netns pids hostB | xargs -r sudo kill</code></p>
+<hr>
+<h2 id="parte-6--limites-do-nat-e-port-forwarding">Parte 6 – Limites do NAT e Port Forwarding </h2>
+<h3 id="61-conexão-iniciada-de-fora-quebra-do-fim-a-fim">6.1 Conexão iniciada de fora (quebra do fim-a-fim) </h3>
+<p>Suba um servidor web no <code>hostA</code> (aba <code>HOST</code>):</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> hostA python3 <span class="token parameter variable">-m</span> http.server <span class="token number">8000</span> <span class="token parameter variable">--bind</span> <span class="token number">10.0</span>.0.15 <span class="token parameter variable">--directory</span> /tmp/lab20/www
+</code></pre><p>Em outra aba, o servidor externo tenta falar com o <code>hostA</code> pelo IP público do roteador:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> srv <span class="token function">curl</span> <span class="token parameter variable">-m</span> <span class="token number">5</span> <span class="token parameter variable">-sv</span> http://198.51.100.1:8000/
+</code></pre><p>📝 <strong>Q15.</strong> O que aconteceu? Por que o roteador não sabe para qual host interno encaminhar esta conexão? Por que isso prejudica aplicações P2P, VoIP e jogos?</p>
+<h3 id="62-port-forwarding-dnat">6.2 Port Forwarding (DNAT) </h3>
+<p>Crie no roteador uma regra <strong>estática</strong>: tudo que chegar em <code>198.51.100.1:8080</code> vai para <code>10.0.0.15:8000</code>.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt nft <span class="token string">'add chain ip nat prerouting { type nat hook prerouting priority -100 ; }'</span>
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt nft <span class="token function">add</span> rule <span class="token function">ip</span> nat prerouting iifname <span class="token string">"wan0"</span> tcp dport <span class="token number">8080</span> dnat to <span class="token number">10.0</span>.0.15:8000
+</code></pre><p>Teste a nova regra que foi instalada.</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> srv <span class="token function">curl</span> <span class="token parameter variable">-m</span> <span class="token number">5</span> <span class="token parameter variable">-s</span> http://198.51.100.1:8080/
+<span class="token function">sudo</span> <span class="token function">ip</span> netns <span class="token builtin class-name">exec</span> rt conntrack <span class="token parameter variable">-L</span> <span class="token parameter variable">-p</span> tcp <span class="token operator">|</span> <span class="token function">grep</span> <span class="token number">8080</span>
+</code></pre><p>📝 <strong>Q16.</strong> A requisição funcionou? Descreva a linha do <code>conntrack</code> correspondente (quais campos foram traduzidos e em que sentido). Qual é a diferença entre esta regra e o PAT dinâmico das Partes anteriores?</p>
+<p>📝 <strong>Q17 (reflexão).</strong> Em uma residência atrás de <strong>CGNAT</strong> (dois níveis de NAT), seria possível configurar esse Port Forwarding? Justifique e relacione com a urgência do IPv6.</p>
+<hr>
+<h2 id="parte-7--limpeza-e-síntese">Parte 7 – Limpeza e Síntese </h2>
+<h3 id="71-limpeza-do-ambiente-obrigatória">7.1 Limpeza do ambiente (obrigatória) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token keyword keyword-for">for</span> <span class="token for-or-select variable">n</span> <span class="token keyword keyword-in">in</span> rt hostA hostB srv<span class="token punctuation">;</span> <span class="token keyword keyword-do">do</span> <span class="token function">sudo</span> <span class="token function">ip</span> netns pids <span class="token variable">$n</span> <span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>/dev/null <span class="token operator">|</span> <span class="token function">xargs</span> <span class="token parameter variable">-r</span> <span class="token function">sudo</span> <span class="token function">kill</span><span class="token punctuation">;</span> <span class="token keyword keyword-done">done</span>
+<span class="token function">sleep</span> <span class="token number">1</span>
+<span class="token keyword keyword-for">for</span> <span class="token for-or-select variable">n</span> <span class="token keyword keyword-in">in</span> rt hostA hostB srv<span class="token punctuation">;</span> <span class="token keyword keyword-do">do</span> <span class="token function">sudo</span> <span class="token function">ip</span> netns del <span class="token variable">$n</span><span class="token punctuation">;</span> <span class="token keyword keyword-done">done</span>
+<span class="token function">ip</span> netns list
+<span class="token comment"># opcional: rm -rf /tmp/lab20</span>
+</code></pre><blockquote>
+<p>Ao apagar os namespaces, as interfaces virtuais e as regras de NAT (que viviam dentro de <code>rt</code>) desaparecem. Nada foi alterado no Windows nem na rede real do WSL.</p>
+</blockquote>
+<h3 id="72-síntese">7.2 Síntese </h3>
+<p>Complete, em uma linha cada, no relatório:</p>
+<ol>
+<li>O que o DHCP resolveu no laboratório, e como ele reaproveita endereços?</li>
+<li>Por que o servidor via <code>198.51.100.1</code> e não <code>10.0.0.x</code>?</li>
+<li>Qual é o "custo" do NAT (estado, fim-a-fim, <em>checksums</em>)?</li>
+<li>Por que o NAT é um "remendo" e o IPv6 é a solução definitiva? (gancho para a Aula 21)</li>
+</ol>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

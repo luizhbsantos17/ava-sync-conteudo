@@ -1,0 +1,515 @@
+<!DOCTYPE html><html><head>
+      <title>5.3_redes_roteiro de laboratorio</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="roteiro-de-laboratório--aula-módulo-53">Roteiro de Laboratório — Aula módulo 5.3 </h1>
+<h2 id="endereço-mac-e-protocolo-arp-inspeção-captura-e-análise">Endereço MAC e Protocolo ARP: Inspeção, Captura e Análise </h2>
+<p><strong>Disciplina:</strong> Redes de Computadores<br>
+<strong>Curso:</strong> Bacharelado em Sistemas de Informação</p>
+<hr>
+<h2 id="1-objetivos-de-aprendizagem">1. Objetivos de Aprendizagem </h2>
+<p>Ao final do laboratório, o aluno será capaz de:</p>
+<ol>
+<li>Identificar o endereço MAC das interfaces e decodificar OUI, bit Unicast/Multicast e bit Local/Universal.</li>
+<li>Inspecionar, limpar e repovoar a tabela cache ARP no Windows e no Linux (WSL).</li>
+<li>Capturar e interpretar quadros <em>ARP Request</em> (broadcast) e <em>ARP Reply</em> (unicast) com Wireshark e <code>tcpdump</code>.</li>
+<li>Verificar que, para destinos fora da sub-rede, o ARP resolve o MAC do <strong>gateway</strong> e não o do destino final.</li>
+<li>Construir e enviar um ARP Request com Scapy e analisar a resposta.</li>
+<li>Compreender a fragilidade do ARP (ausência de autenticação) por meio de uma <strong>simulação local segura</strong> de envenenamento de cache.</li>
+</ol>
+<h2 id="2-cronograma-100-min">2. Cronograma (100 min) </h2>
+<table>
+<thead>
+<tr>
+<th>Atividade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atividade 0 – Preparação do ambiente</td>
+</tr>
+<tr>
+<td>Atividade 1 – Endereços MAC: coleta e anatomia</td>
+</tr>
+<tr>
+<td>Atividade 2 – Tabela ARP: ver, limpar e repovoar</td>
+</tr>
+<tr>
+<td>Atividade 3 – Captura do ARP Request/Reply</td>
+</tr>
+<tr>
+<td>Atividade 4 – ARP e gateway (destino remoto)</td>
+</tr>
+<tr>
+<td>Atividade 5 – Gerando ARP com Scapy</td>
+</tr>
+<tr>
+<td>Atividade 6 – Simulação de ARP Poisoning</td>
+</tr>
+<tr>
+<td>Encerramento – Questões de síntese e entrega</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Atenção (política do laboratório):</strong> execute somente os comandos deste roteiro. É proibido enviar ARP forjado, usar ferramentas de spoofing (ex.: <code>arpspoof</code>, <code>ettercap</code>) ou capturar tráfego de terceiros na rede da instituição. A Atividade 6 é uma simulação em memória, sem tráfego real.</p>
+</blockquote>
+<h2 id="3-nota-importante-sobre-o-wsl-2">3. Nota Importante sobre o WSL 2 </h2>
+<p>Por padrão, o WSL 2 usa rede <strong>NAT virtual</strong> (adaptador Hyper-V "vEthernet (WSL)", em geral faixa <code>172.x.x.x</code>). Consequências:</p>
+<ul>
+<li>O "gateway" visto dentro do Ubuntu é o <strong>host Windows</strong> (adaptador virtual), e não o roteador do laboratório.</li>
+<li>Os MACs vistos no <code>eth0</code> do WSL são virtuais (frequentemente com prefixo de bit <em>locally administered</em>).</li>
+<li>O ARP da <strong>rede física do laboratório</strong> deve ser observado no <strong>lado Windows</strong> (PowerShell, Wireshark na interface Ethernet/Wi-Fi).</li>
+<li>Isso é uma oportunidade didática: haverá <strong>dois domínios de camada 2</strong> na mesma máquina.</li>
+</ul>
+<hr>
+<h2 id="preparação">Preparação </h2>
+<h3 id="abrir-os-terminais">Abrir os terminais </h3>
+<ul>
+<li><strong>PowerShell como Administrador</strong> (botão direito &gt; "Executar como administrador"). Se não houver privilégio, o professor demonstrará os passos que exigem administrador (<code>arp -d</code>).</li>
+<li><strong>Terminal Ubuntu 24.04</strong> (WSL).</li>
+</ul>
+<h3 id="instalar-ferramentas-no-ubuntu">Instalar ferramentas no Ubuntu </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">apt</span> update
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token parameter variable">-y</span> net-tools iproute2 iputils-ping iputils-arping tcpdump <span class="token function">traceroute</span> python3-scapy
+</code></pre><h3 id="verificar-o-wireshark-no-windows">Verificar o Wireshark no Windows </h3>
+<p>Abra o Wireshark e confirme que as interfaces são listadas (Npcap instalado). Se não estiver instalado, solicite ao professor.</p>
+<h3 id="registrar-dados-da-dupla">Registrar dados da dupla </h3>
+<p>Anote no relatório: nome, hostname (<code>hostname</code>) e IP do colega de dupla (obtido na Atividade 1).</p>
+<hr>
+<h2 id="atividade-1--endereços-mac-coleta-e-anatomia">Atividade 1 – Endereços MAC: coleta e anatomia </h2>
+<h3 id="11-windows-powershell">1.1 Windows (PowerShell) </h3>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>ipconfig <span class="token operator">/</span>all
+<span class="token function">Get-NetAdapter</span> <span class="token punctuation">|</span> <span class="token function">Format-Table</span> Name<span class="token punctuation">,</span> InterfaceDescription<span class="token punctuation">,</span> Status<span class="token punctuation">,</span> MacAddress<span class="token punctuation">,</span> LinkSpeed
+</code></pre><p>Registre: nome do adaptador ativo, <strong>IPv4</strong>, <strong>máscara</strong>, <strong>gateway padrão</strong> e <strong>MAC</strong>.</p>
+<h3 id="12-wsl-ubuntu">1.2 WSL (Ubuntu) </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ip</span> <span class="token parameter variable">-br</span> <span class="token function">link</span>
+<span class="token function">ip</span> <span class="token parameter variable">-br</span> addr
+<span class="token function">ip</span> route
+</code></pre><p>Registre: MAC de <code>eth0</code>, IP de <code>eth0</code> e o gateway (<code>default via ...</code>).</p>
+<h3 id="13-anatomia-do-mac">1.3 Anatomia do MAC </h3>
+<p>Escolha o MAC do adaptador físico do Windows e preencha:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC completo (formato <code>AA:BB:CC:DD:EE:FF</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>OUI (3 primeiros bytes)</td>
+<td></td>
+</tr>
+<tr>
+<td>Fabricante (consulta do OUI*)</td>
+<td></td>
+</tr>
+<tr>
+<td>Bit I/G (LSB do 1º byte): 0 = unicast, 1 = multicast</td>
+<td></td>
+</tr>
+<tr>
+<td>Bit U/L (2º bit menos significativo do 1º byte): 0 = universal, 1 = local</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>*Consulte o OUI em <a href="https://maclookup.app">https://maclookup.app</a> ou <a href="https://standards-oui.ieee.org">https://standards-oui.ieee.org</a>. Para um MAC aleatório/privado (comum em Wi-Fi) ou virtual, o OUI pode não ter fabricante.</p>
+<p>Dica para os bits, no Ubuntu:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>python3 <span class="token parameter variable">-c</span> <span class="token string">"b=int('<span class="token variable"><span class="token variable">$(</span><span class="token function">cat</span> /sys/class/net/eth0/address <span class="token operator">|</span> <span class="token function">cut</span> -d: <span class="token parameter variable">-f1</span><span class="token variable">)</span></span>',16); print('Binário 1º byte:',format(b,'08b'),'| I/G =',b&amp;1,'| U/L =',(b&gt;&gt;1)&amp;1)"</span>
+</code></pre><h3 id="14-perguntas">1.4 Perguntas </h3>
+<ol>
+<li>O MAC de <code>eth0</code> no WSL é igual ao do adaptador físico do Windows? Por quê?</li>
+<li>O OUI identifica o fabricante ou o equipamento específico?</li>
+<li>Qual é o valor do MAC de broadcast? Seu bit I/G vale 0 ou 1?</li>
+</ol>
+<hr>
+<h2 id="atividade-2--tabela-arp-ver-limpar-e-repovoar">Atividade 2 – Tabela ARP: ver, limpar e repovoar </h2>
+<h3 id="21-windows--estado-inicial">2.1 Windows – estado inicial </h3>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>arp <span class="token operator">-</span>a
+</code></pre><p>Identifique a entrada do <strong>gateway</strong> e classifique-a como <em>dinâmica</em> ou <em>estática</em>. Note entradas especiais (ex.: <code>ff-ff-ff-ff-ff-ff</code> e <code>01-00-5e-...</code> são broadcast/multicast, do tipo estático).</p>
+<h3 id="22-windows--limpar-e-repovoar-powershell-como-administrador">2.2 Windows – limpar e repovoar (PowerShell como Administrador) </h3>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>arp <span class="token operator">-</span>d <span class="token operator">*</span>
+arp <span class="token operator">-</span>a
+ping <span class="token operator">-</span>n 2 &lt;IP_DO_GATEWAY&gt;
+arp <span class="token operator">-</span>a
+</code></pre><p><strong>Observe:</strong> a tabela esvazia e, após o <code>ping</code>, a entrada do gateway reaparece como <em>dinâmica</em>.</p>
+<h3 id="23-wsl--mesmo-experimento">2.3 WSL – mesmo experimento </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ip</span> neigh show
+<span class="token function">sudo</span> <span class="token function">ip</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-s</span> neigh flush all
+<span class="token function">ip</span> neigh show
+<span class="token function">ping</span> <span class="token parameter variable">-c</span> <span class="token number">2</span> <span class="token operator">&lt;</span>IP_DO_GATEWAY_WSL<span class="token operator">&gt;</span>
+<span class="token function">ip</span> neigh show
+</code></pre><p>Observe os estados da entrada: <code>REACHABLE</code>, <code>STALE</code>, <code>DELAY</code>, <code>PROBE</code>, <code>FAILED</code>.</p>
+<h3 id="24-resolução-de-um-colega-de-dupla">2.4 Resolução de um colega de dupla </h3>
+<p>Peça o IP do colega (rede física) e, no <strong>Windows</strong>:</p>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>ping <span class="token operator">-</span>n 2 &lt;IP_DO_COLEGA&gt;
+arp <span class="token operator">-</span>a <span class="token punctuation">|</span> findstr &lt;IP_DO_COLEGA&gt;
+</code></pre><p>Se o ping falhar (o firewall do Windows pode bloquear ICMP), a entrada ARP ainda pode aparecer: o ARP ocorre <strong>antes</strong> do ICMP. Explique por quê.</p>
+<h3 id="25-tabela-de-resultados">2.5 Tabela de resultados </h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Entrada do gateway presente?</th>
+<th>Tipo/estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antes de limpar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Logo após <code>arp -d *</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Após o <code>ping</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-perguntas">2.6 Perguntas </h3>
+<ol>
+<li>Por que as entradas dinâmicas têm tempo de expiração?</li>
+<li>Por que o ARP é executado antes do primeiro pacote ICMP?</li>
+</ol>
+<hr>
+<h2 id="atividade-3--captura-de-arp-requestreply">Atividade 3 – Captura de ARP Request/Reply </h2>
+<h3 id="31-captura-no-windows-com-wireshark-rede-física">3.1 Captura no Windows com Wireshark (rede física) </h3>
+<ol>
+<li>Selecione a interface física ativa (Ethernet/Wi-Fi) e aplique o <strong>filtro de captura</strong>: <code>arp</code>.</li>
+<li>Inicie a captura.</li>
+<li>No PowerShell (Administrador): <code>arp -d *</code> e depois <code>ping -n 2 &lt;IP_DO_GATEWAY&gt;</code>.</li>
+<li>Pare a captura e aplique o filtro de exibição <code>arp</code>.</li>
+</ol>
+<h3 id="32-análise-dos-quadros">3.2 Análise dos quadros </h3>
+<p>Selecione o <strong>ARP Request</strong> e expanda <em>Ethernet II</em> e <em>Address Resolution Protocol</em>. Preencha:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>ARP Request</th>
+<th>ARP Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ethernet – MAC Destino</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ethernet – MAC Origem</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>EtherType</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ARP – Opcode (1=request, 2=reply)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sender MAC / Sender IP</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Target MAC / Target IP</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Valores esperados:</strong> Request com destino <code>ff:ff:ff:ff:ff:ff</code> e <em>Target MAC</em> <code>00:00:00:00:00:00</code>; Reply em unicast. EtherType <code>0x0806</code>.</p>
+<p>Exporte uma captura (<code>File &gt; Save As</code>, formato pcapng) e anexe um print ao relatório.</p>
+<h3 id="33-captura-em-paralelo-no-wsl-com-tcpdump">3.3 Captura em paralelo no WSL com <code>tcpdump</code> </h3>
+<p>Terminal 1 (Ubuntu):</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> tcpdump <span class="token parameter variable">-i</span> eth0 <span class="token parameter variable">-n</span> <span class="token parameter variable">-e</span> arp
+</code></pre><p>Terminal 2 (Ubuntu):</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-s</span> neigh flush all
+<span class="token function">ping</span> <span class="token parameter variable">-c</span> <span class="token number">2</span> <span class="token operator">&lt;</span>IP_DO_GATEWAY_WSL<span class="token operator">&gt;</span>
+</code></pre><p>A opção <code>-e</code> mostra os cabeçalhos Ethernet (MACs). Identifique as linhas <code>Request who-has ... tell ...</code> e <code>Reply ... is-at ...</code>.</p>
+<h3 id="34-perguntas">3.4 Perguntas </h3>
+<ol>
+<li>O ARP Request foi enviado a quantos destinos? Como o switch o trata?</li>
+<li>O ARP Reply atingiu outros hosts? Por quê?</li>
+<li>Quantos bytes tem o quadro ARP? (Observe o <em>padding</em> de Ethernet até 60 bytes sem FCS.)</li>
+<li>Sobre o prefixo "ff:ff:ff:ff:ff:ff", qual a relação com o escopo do domínio de broadcast?</li>
+</ol>
+<hr>
+<h2 id="atividade-4--arp-e-gateway-destino-remoto">Atividade 4 – ARP e gateway: destino remoto </h2>
+<p><strong>Hipótese a verificar:</strong> para um destino fora da sub-rede, o host resolve via ARP o MAC do <strong>gateway</strong>, e não o do destino final.</p>
+<h3 id="41-no-wsl">4.1 No WSL </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-s</span> neigh flush all
+<span class="token function">ping</span> <span class="token parameter variable">-c</span> <span class="token number">2</span> <span class="token number">8.8</span>.8.8
+<span class="token function">ip</span> neigh show
+<span class="token function">ip</span> route get <span class="token number">8.8</span>.8.8
+</code></pre><h3 id="42-no-windows-administrador">4.2 No Windows (Administrador) </h3>
+<pre data-role="codeBlock" data-info="powershell" class="language-powershell powershell"><code>arp <span class="token operator">-</span>d <span class="token operator">*</span>
+ping <span class="token operator">-</span>n 2 8<span class="token punctuation">.</span>8<span class="token punctuation">.</span>8<span class="token punctuation">.</span>8
+arp <span class="token operator">-</span>a
+</code></pre><h3 id="43-verificação-com-wireshark-opcional-se-houver-tempo">4.3 Verificação com Wireshark (opcional, se houver tempo) </h3>
+<p>Capture com filtro <code>arp or icmp</code> e confira que o ICMP Echo para <code>8.8.8.8</code> sai com <strong>MAC de destino = MAC do gateway</strong>, enquanto o IP de destino é <code>8.8.8.8</code>.</p>
+<h3 id="44-perguntas">4.4 Perguntas </h3>
+<ol>
+<li>Existe alguma entrada ARP para <code>8.8.8.8</code>? Por quê?</li>
+<li>Qual MAC aparece como destino do quadro Ethernet e qual IP como destino do pacote? Preencha:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Endereço de destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enlace (Ethernet)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rede (IP)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Rode <code>traceroute -n 8.8.8.8</code> no WSL. O primeiro salto coincide com o gateway visto em <code>ip route</code>? Comente a influência do NAT do WSL.</li>
+</ol>
+<hr>
+<h2 id="atividade-5--gerando-arp-com-scapy">Atividade 5 – Gerando ARP com Scapy </h2>
+<p>Em todo o exercício, envie <strong>apenas</strong> ARP Requests legítimos (op=1) ao gateway do WSL ou a um host indicado pelo professor.</p>
+<h3 id="51-ferramenta-arping">5.1 Ferramenta <code>arping</code> </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> arping <span class="token parameter variable">-c</span> <span class="token number">3</span> <span class="token parameter variable">-I</span> eth0 <span class="token operator">&lt;</span>IP_DO_GATEWAY_WSL<span class="token operator">&gt;</span>
+</code></pre><p>Anote o MAC que respondeu e o tempo de resposta.</p>
+<h3 id="52-script-scapy-arp_querypy">5.2 Script Scapy: <code>arp_query.py</code> </h3>
+<p>Crie o arquivo (<code>nano arp_query.py</code>):</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token comment">#!/usr/bin/env python3</span>
+<span class="token keyword keyword-import">import</span> sys
+<span class="token keyword keyword-from">from</span> scapy<span class="token punctuation">.</span><span class="token builtin">all</span> <span class="token keyword keyword-import">import</span> Ether<span class="token punctuation">,</span> ARP<span class="token punctuation">,</span> srp<span class="token punctuation">,</span> conf
+
+<span class="token keyword keyword-if">if</span> <span class="token builtin">len</span><span class="token punctuation">(</span>sys<span class="token punctuation">.</span>argv<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">3</span><span class="token punctuation">:</span>
+    sys<span class="token punctuation">.</span>exit<span class="token punctuation">(</span><span class="token string">"Uso: sudo python3 arp_query.py &lt;interface&gt; &lt;ip_alvo&gt;"</span><span class="token punctuation">)</span>
+
+iface<span class="token punctuation">,</span> alvo <span class="token operator">=</span> sys<span class="token punctuation">.</span>argv<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> sys<span class="token punctuation">.</span>argv<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span>
+pkt <span class="token operator">=</span> Ether<span class="token punctuation">(</span>dst<span class="token operator">=</span><span class="token string">"ff:ff:ff:ff:ff:ff"</span><span class="token punctuation">)</span> <span class="token operator">/</span> ARP<span class="token punctuation">(</span>op<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">,</span> pdst<span class="token operator">=</span>alvo<span class="token punctuation">)</span>
+
+<span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"=== Quadro enviado ==="</span><span class="token punctuation">)</span>
+pkt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+ans<span class="token punctuation">,</span> _ <span class="token operator">=</span> srp<span class="token punctuation">(</span>pkt<span class="token punctuation">,</span> iface<span class="token operator">=</span>iface<span class="token punctuation">,</span> timeout<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">,</span> verbose<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-if">if</span> <span class="token keyword keyword-not">not</span> ans<span class="token punctuation">:</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"Sem resposta ARP."</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-for">for</span> _<span class="token punctuation">,</span> r <span class="token keyword keyword-in">in</span> ans<span class="token punctuation">:</span>
+        <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"=== Resposta recebida ==="</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"IP </span><span class="token interpolation"><span class="token punctuation">{</span>r<span class="token punctuation">[</span>ARP<span class="token punctuation">]</span><span class="token punctuation">.</span>psrc<span class="token punctuation">}</span></span><span class="token string"> está em </span><span class="token interpolation"><span class="token punctuation">{</span>r<span class="token punctuation">[</span>ARP<span class="token punctuation">]</span><span class="token punctuation">.</span>hwsrc<span class="token punctuation">}</span></span><span class="token string"> (opcode=</span><span class="token interpolation"><span class="token punctuation">{</span>r<span class="token punctuation">[</span>ARP<span class="token punctuation">]</span><span class="token punctuation">.</span>op<span class="token punctuation">}</span></span><span class="token string">)"</span></span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Ethernet: dst=</span><span class="token interpolation"><span class="token punctuation">{</span>r<span class="token punctuation">[</span>Ether<span class="token punctuation">]</span><span class="token punctuation">.</span>dst<span class="token punctuation">}</span></span><span class="token string"> src=</span><span class="token interpolation"><span class="token punctuation">{</span>r<span class="token punctuation">[</span>Ether<span class="token punctuation">]</span><span class="token punctuation">.</span>src<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+</code></pre><p>Execute:</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> python3 arp_query.py eth0 <span class="token operator">&lt;</span>IP_DO_GATEWAY_WSL<span class="token operator">&gt;</span>
+</code></pre><h3 id="53-tarefas">5.3 Tarefas </h3>
+<ol>
+<li>Compare o quadro enviado com o que você analisou no Wireshark (Atividade 3). Quais campos o Scapy preencheu automaticamente (ex.: <code>hwsrc</code>, <code>psrc</code>)?</li>
+<li>Execute o script para um IP <strong>inexistente</strong> da sub-rede. O que ocorre e por quê?</li>
+<li>Execute <code>ip neigh show</code>. A consulta feita via Scapy alterou a tabela ARP do kernel? Justifique (dica: o Scapy usa <em>raw sockets</em> e a resposta não passa pelo cache da aplicação).</li>
+</ol>
+<hr>
+<h2 id="atividade-6--simulação-de-arp-poisoning">Atividade 6 – Simulação de ARP Poisoning </h2>
+<p>Este exercício <strong>não gera tráfego de rede</strong>: modela, em Python, uma tabela ARP que aceita respostas sem autenticação.</p>
+<h3 id="61-script-arp_simpy">6.1 Script <code>arp_sim.py</code> </h3>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token comment">#!/usr/bin/env python3</span>
+<span class="token keyword keyword-class">class</span> <span class="token class-name">Host</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> nome<span class="token punctuation">,</span> ip<span class="token punctuation">,</span> mac<span class="token punctuation">,</span> validar<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>nome<span class="token punctuation">,</span> self<span class="token punctuation">.</span>ip<span class="token punctuation">,</span> self<span class="token punctuation">.</span>mac <span class="token operator">=</span> nome<span class="token punctuation">,</span> ip<span class="token punctuation">,</span> mac
+        self<span class="token punctuation">.</span>cache<span class="token punctuation">,</span> self<span class="token punctuation">.</span>validar <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> validar
+        self<span class="token punctuation">.</span>pendentes <span class="token operator">=</span> <span class="token builtin">set</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">request</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> ip_alvo<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>pendentes<span class="token punctuation">.</span>add<span class="token punctuation">(</span>ip_alvo<span class="token punctuation">)</span>
+        <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"[</span><span class="token interpolation"><span class="token punctuation">{</span>self<span class="token punctuation">.</span>nome<span class="token punctuation">}</span></span><span class="token string">] ARP Request (broadcast): quem tem </span><span class="token interpolation"><span class="token punctuation">{</span>ip_alvo<span class="token punctuation">}</span></span><span class="token string">?"</span></span><span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">receber_reply</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> ip<span class="token punctuation">,</span> mac<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword keyword-if">if</span> self<span class="token punctuation">.</span>validar <span class="token keyword keyword-and">and</span> ip <span class="token keyword keyword-not">not</span> <span class="token keyword keyword-in">in</span> self<span class="token punctuation">.</span>pendentes<span class="token punctuation">:</span>
+            <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"[</span><span class="token interpolation"><span class="token punctuation">{</span>self<span class="token punctuation">.</span>nome<span class="token punctuation">}</span></span><span class="token string">] Reply NÃO SOLICITADO de </span><span class="token interpolation"><span class="token punctuation">{</span>ip<span class="token punctuation">}</span></span><span class="token string"> descartado"</span></span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-return">return</span>
+        self<span class="token punctuation">.</span>cache<span class="token punctuation">[</span>ip<span class="token punctuation">]</span> <span class="token operator">=</span> mac
+        self<span class="token punctuation">.</span>pendentes<span class="token punctuation">.</span>discard<span class="token punctuation">(</span>ip<span class="token punctuation">)</span>
+        <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"[</span><span class="token interpolation"><span class="token punctuation">{</span>self<span class="token punctuation">.</span>nome<span class="token punctuation">}</span></span><span class="token string">] cache: </span><span class="token interpolation"><span class="token punctuation">{</span>ip<span class="token punctuation">}</span></span><span class="token string"> -&gt; </span><span class="token interpolation"><span class="token punctuation">{</span>mac<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+GW_IP<span class="token punctuation">,</span> GW_MAC  <span class="token operator">=</span> <span class="token string">"192.168.1.1"</span><span class="token punctuation">,</span> <span class="token string">"00:00:0c:07:ac:01"</span>
+ATK_MAC        <span class="token operator">=</span> <span class="token string">"de:ad:be:ef:00:66"</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">cenario</span><span class="token punctuation">(</span>titulo<span class="token punctuation">,</span> validar<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"\n===== </span><span class="token interpolation"><span class="token punctuation">{</span>titulo<span class="token punctuation">}</span></span><span class="token string"> ====="</span></span><span class="token punctuation">)</span>
+    vit <span class="token operator">=</span> Host<span class="token punctuation">(</span><span class="token string">"Vítima"</span><span class="token punctuation">,</span> <span class="token string">"192.168.1.10"</span><span class="token punctuation">,</span> <span class="token string">"aa:aa:aa:aa:aa:aa"</span><span class="token punctuation">,</span> validar<span class="token punctuation">)</span>
+    vit<span class="token punctuation">.</span>request<span class="token punctuation">(</span>GW_IP<span class="token punctuation">)</span>
+    vit<span class="token punctuation">.</span>receber_reply<span class="token punctuation">(</span>GW_IP<span class="token punctuation">,</span> GW_MAC<span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"-- Atacante envia ARP Reply falso (gratuito) --"</span><span class="token punctuation">)</span>
+    vit<span class="token punctuation">.</span>receber_reply<span class="token punctuation">(</span>GW_IP<span class="token punctuation">,</span> ATK_MAC<span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"Cache final:"</span><span class="token punctuation">,</span> vit<span class="token punctuation">.</span>cache<span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"Tráfego para o gateway vai para:"</span><span class="token punctuation">,</span> vit<span class="token punctuation">.</span>cache<span class="token punctuation">[</span>GW_IP<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+cenario<span class="token punctuation">(</span><span class="token string">"Cenário A: host ingênuo (aceita qualquer reply)"</span><span class="token punctuation">,</span> validar<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span>
+cenario<span class="token punctuation">(</span><span class="token string">"Cenário B: host com validação de reply solicitado"</span><span class="token punctuation">,</span> validar<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</code></pre><p>Execute: <code>python3 arp_sim.py</code></p>
+<h3 id="62-análise">6.2 Análise </h3>
+<ol>
+<li>No Cenário A, qual MAC o gateway passou a ter na tabela da vítima? Qual é o impacto (Man-in-the-Middle)?</li>
+<li>Por que a ausência de autenticação e de estado torna o ARP vulnerável?</li>
+<li>Cenário B: a validação "só aceitar replies solicitados" resolveria todos os ataques? (Dica: o atacante pode responder a um request legítimo mais rápido que o gateway.)</li>
+<li>Cite duas contramedidas de rede (ex.: <em>Dynamic ARP Inspection</em> com DHCP Snooping, entradas ARP estáticas, segmentação/VLANs, ferramentas como <code>arpwatch</code>).</li>
+<li>Verifique entradas estáticas (somente observação, <strong>não</strong> aplicar no laboratório): <code>ip neigh show nud permanent</code> (Linux) e a coluna "Tipo" de <code>arp -a</code> (Windows).</li>
+</ol>
+<hr>
+<h2 id="encerramento">Encerramento </h2>
+<h3 id="síntese-responda-no-relatório-23-linhas-cada">Síntese (responda no relatório, 2–3 linhas cada) </h3>
+<ol>
+<li>Qual a diferença entre endereçamento plano (MAC) e hierárquico (IP)?</li>
+<li>Descreva a sequência ARP Request (broadcast) → ARP Reply (unicast) → atualização do cache → envio do pacote original.</li>
+<li>Por que o ARP resolve o MAC do gateway para destinos remotos?</li>
+<li>Por que o ARP é um ponto fraco de segurança em redes locais?</li>
+</ol>
+<p><strong>Gancho para a Aula 26:</strong> quando um switch recebe esse ARP Request de broadcast, como decide por quais portas encaminhá-lo? Como aprende MACs (tabela CAM)?</p>
+<h3 id="limpeza">Limpeza </h3>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">sudo</span> <span class="token function">ip</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-s</span> neigh flush all
+<span class="token function">rm</span> <span class="token parameter variable">-f</span> ~/arp_query.py ~/arp_sim.py
+</code></pre><p>Feche o Wireshark sem salvar capturas fora da pasta do relatório.</p>
+<hr>
+<hr>
+<h2 id="anexo-a--solução-de-problemas">Anexo A – Solução de Problemas </h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa provável</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arp -d *</code> retorna "acesso negado"</td>
+<td>PowerShell sem privilégio</td>
+<td>Abrir como Administrador ou usar demonstração do professor</td>
+</tr>
+<tr>
+<td>Wireshark sem interfaces</td>
+<td>Npcap ausente / sem permissão</td>
+<td>Solicitar instalação ao professor</td>
+</tr>
+<tr>
+<td><code>ping</code> ao colega falha</td>
+<td>Firewall do Windows bloqueia ICMP</td>
+<td>Observe o ARP mesmo assim (ele ocorre antes)</td>
+</tr>
+<tr>
+<td><code>apt</code> sem acesso</td>
+<td>Proxy/DNS no WSL</td>
+<td>Verificar <code>ping 8.8.8.8</code> e <code>cat /etc/resolv.conf</code>; chamar o professor</td>
+</tr>
+<tr>
+<td><code>tcpdump</code> não mostra ARP do laboratório</td>
+<td>WSL 2 em NAT enxerga só rede virtual</td>
+<td>Usar Wireshark no Windows para a rede física</td>
+</tr>
+<tr>
+<td>Scapy: "Permission denied"</td>
+<td>Sem <code>sudo</code></td>
+<td>Executar com <code>sudo python3 ...</code></td>
+</tr>
+<tr>
+<td>Poucas entradas na tabela ARP</td>
+<td>Cache já expirou</td>
+<td>Gere tráfego (<code>ping</code>) e repita <code>arp -a</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="anexo-b--resumo-de-comandos">Anexo B – Resumo de Comandos </h2>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Windows</th>
+<th>Linux/WSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver tabela ARP</td>
+<td><code>arp -a</code></td>
+<td><code>ip neigh show</code> / <code>arp -n</code></td>
+</tr>
+<tr>
+<td>Limpar cache</td>
+<td><code>arp -d *</code> (Admin)</td>
+<td><code>sudo ip -s -s neigh flush all</code></td>
+</tr>
+<tr>
+<td>Ver MAC/IP</td>
+<td><code>ipconfig /all</code></td>
+<td><code>ip -br link</code> / <code>ip -br addr</code></td>
+</tr>
+<tr>
+<td>Ver gateway</td>
+<td><code>ipconfig</code></td>
+<td><code>ip route</code></td>
+</tr>
+<tr>
+<td>Capturar ARP</td>
+<td>Wireshark (filtro <code>arp</code>)</td>
+<td><code>sudo tcpdump -i eth0 -n -e arp</code></td>
+</tr>
+<tr>
+<td>Consulta ARP ativa</td>
+<td>–</td>
+<td><code>sudo arping -I eth0 &lt;IP&gt;</code></td>
+</tr>
+</tbody>
+</table>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

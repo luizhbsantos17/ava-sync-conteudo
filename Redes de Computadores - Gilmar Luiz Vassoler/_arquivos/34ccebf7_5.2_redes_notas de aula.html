@@ -1,0 +1,420 @@
+<!DOCTYPE html><html><head>
+      <title>5.2_redes_notas de aula</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      <div>
+<h1 id="notas-de-aula-para-os-alunos">Notas de Aula para os Alunos </h1>
+<h2 id="redes-de-computadores">Redes de Computadores </h2>
+<p><strong>Aula módulo 5.2 — Protocolos de Acesso Múltiplo aos Meios Compartilhados: CSMA/CD (Ethernet) e CSMA/CA (Wi-Fi)</strong></p>
+<p><strong>Curso/Período:</strong> Bacharelado em Sistemas de Informação — 5º semestre</p>
+<p><strong>Sobre esta aula:</strong> quando vários dispositivos usam o mesmo cabo ou o mesmo ar para transmitir, alguém precisa organizar quem fala e quando. Nesta aula você vai estudar as regras que fazem essa organização na Ethernet cabeada (CSMA/CD) e no Wi-Fi (CSMA/CA).</p>
+<hr>
+<h2 id="1-o-que-você-vai-aprender">1. O que você vai aprender </h2>
+<p>Ao final desta aula, você será capaz de:</p>
+<ul>
+<li>explicar por que meios compartilhados precisam de um <strong>protocolo de acesso ao meio (MAC)</strong>;</li>
+<li>classificar os protocolos MAC em <strong>particionamento de canal</strong>, <strong>acesso aleatório</strong> e <strong>revezamento</strong>;</li>
+<li>descrever o passo a passo do <strong>CSMA/CD</strong> usado na Ethernet semiduplex;</li>
+<li>calcular o tempo de espera do <strong>recuo exponencial binário</strong> (<em>Binary Exponential Backoff</em>);</li>
+<li>justificar por que o CSMA/CD <strong>não funciona</strong> em redes sem fio;</li>
+<li>explicar o <strong>CSMA/CA</strong>, incluindo <strong>DIFS, SIFS, ACK</strong> e a reserva do canal com <strong>RTS/CTS</strong>;</li>
+<li>comparar CSMA/CD e CSMA/CA.</li>
+</ul>
+<hr>
+<h2 id="2-por-que-este-assunto-importa">2. Por que este assunto importa? </h2>
+<p>Na Aula 23 você viu como detectar e corrigir erros em quadros. Agora a pergunta é anterior: <strong>quem tem o direito de transmitir</strong> quando o meio é dividido por vários dispositivos?</p>
+<p>Imagine uma sala escura em que várias pessoas tentam falar ao mesmo tempo. Se duas falam no mesmo instante, os sons se misturam e ninguém entende nada. Com sinais elétricos e de rádio acontece o mesmo: isso é uma <strong>colisão</strong>.</p>
+<p>Para quem trabalha com Sistemas de Informação, isso tem efeito direto no dia a dia. Uma aplicação web ou uma API pode parecer "lenta" porque o Wi-Fi do escritório está congestionado e os quadros são retransmitidos. Entender como o enlace disputa o canal ajuda a diagnosticar problemas que, à primeira vista, parecem ser do software.</p>
+<hr>
+<h2 id="3-conceitos-fundamentais">3. Conceitos fundamentais </h2>
+<h3 id="31-tipos-de-enlace-ponto-a-ponto-e-meio-compartilhado">3.1 Tipos de enlace: ponto a ponto e meio compartilhado </h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como funciona</th>
+<th>Exemplos</th>
+<th>Risco de colisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ponto a ponto</strong> (<em>point-to-point</em>)</td>
+<td>Transmissor e receptor dedicados</td>
+<td>Cabo entre um host e a porta de um switch em full-duplex</td>
+<td>Não há</td>
+</tr>
+<tr>
+<td><strong>Difusão / meio compartilhado</strong> (<em>broadcast medium</em>)</td>
+<td>Vários nós ligados ao mesmo canal físico</td>
+<td>Cabo coaxial antigo, hub, ondas de rádio do Wi-Fi</td>
+<td>Existe</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-colisão-e-subcamada-mac">3.2 Colisão e subcamada MAC </h3>
+<p><strong>Definição:</strong> uma <strong>colisão</strong> ocorre quando dois ou mais nós transmitem ao mesmo tempo no mesmo meio. Os sinais se interferem e <strong>todos os quadros envolvidos são corrompidos e perdidos</strong>.</p>
+<p>A subcamada <strong>MAC</strong> (<em>Medium Access Control</em>) da camada de enlace define <strong>qual nó pode transmitir e quando</strong>.</p>
+<blockquote>
+<p><strong>Ideia-chave:</strong> a colisão é a principal perda de eficiência em meios compartilhados. Todo protocolo MAC tenta reduzi-la ou tratá-la.</p>
+</blockquote>
+<p>Na enquete de abertura, a resposta correta era: quando dois computadores transmitem ao mesmo tempo para o roteador Wi-Fi, ocorre uma colisão de sinais de rádio, nenhum dado é aproveitado e ambos precisam retransmitir. Não existe "prioridade por IP" nem fusão dos dois sinais.</p>
+<h3 id="33-as-três-famílias-de-protocolos-mac">3.3 As três famílias de protocolos MAC </h3>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>                    Protocolos MAC
+                          |
+     +--------------------+--------------------+
+     |                    |                    |
+Particionamento      Acesso Aleatório       Revezamento
+  de Canal                                  (Taking Turns)
+ - TDMA (tempo)      - ALOHA / Slotted      - Polling
+ - FDMA (frequência)   ALOHA                  (mestre/escravo)
+ - CDMA (código)     - CSMA / CSMA/CD       - Token Passing
+                     - CSMA/CA                (Token Ring)
+</code></pre><table>
+<thead>
+<tr>
+<th>Família</th>
+<th>Ideia intuitiva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Particionamento de canal</strong></td>
+<td>O canal é fatiado (por tempo, frequência ou código) e cada nó recebe a sua fatia</td>
+</tr>
+<tr>
+<td><strong>Acesso aleatório</strong></td>
+<td>Não há controle central; os nós competem pela capacidade total do canal (R bps) e tratam as colisões quando elas acontecem</td>
+</tr>
+<tr>
+<td><strong>Revezamento</strong></td>
+<td>Os nós se alternam na transmissão, por convocação de um mestre (<em>polling</em>) ou por posse de um "bastão" (<em>token</em>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Foco da aula:</strong> acesso aleatório, a família a que pertencem CSMA/CD e CSMA/CA.</p>
+<h3 id="34-do-aloha-ao-csma-escute-antes-de-falar">3.4 Do ALOHA ao CSMA: "escute antes de falar" </h3>
+<ul>
+<li><strong>ALOHA:</strong> o nó transmite assim que tem dados. Se houver colisão, retransmite mais tarde. Sua eficiência máxima teórica é de apenas cerca de <strong>18%</strong>.</li>
+<li><strong>CSMA</strong> (<em>Carrier Sense Multiple Access</em>): o nó <strong>escuta o meio antes de transmitir</strong> (<em>carrier sense</em>). Se o canal está livre, transmite. Se está ocupado, espera.</li>
+</ul>
+<p><strong>Se todos escutam antes, por que ainda há colisões?</strong> Por causa do <strong>atraso de propagação</strong> (τ). O sinal leva tempo para percorrer o cabo. Se o nó A começou a transmitir, mas o sinal ainda não chegou ao nó B, o nó B enxerga o canal como livre e também transmite.</p>
+<blockquote>
+<p><strong>Causa e efeito:</strong> atraso de propagação → um nó não percebe que outro já começou → colisão, mesmo com <em>carrier sense</em>.</p>
+</blockquote>
+<h3 id="35-csmacd-detectar-a-colisão-enquanto-transmite">3.5 CSMA/CD: detectar a colisão enquanto transmite </h3>
+<p><strong>CSMA/CD</strong> (<em>Carrier Sense Multiple Access with Collision Detection</em>) é o método da <strong>Ethernet semiduplex</strong> (<em>half-duplex</em>). Além de escutar antes de falar, o nó <strong>escuta enquanto fala</strong>.</p>
+<p><strong>Fluxo do CSMA/CD:</strong></p>
+<p><strong>Carrier Sense</strong> (meio livre?) → <strong>Transmissão</strong> do quadro → <strong>Collision Detection</strong> (monitora a voltagem no cabo) → se houver alteração anormal: <strong>aborto imediato</strong> → <strong>sinal de Jam</strong> (48 bits) → <strong>Backoff</strong> → nova tentativa</p>
+<ul>
+<li><strong>Aborto imediato:</strong> cancelar o quadro logo evita desperdiçar tempo de canal com dados que já estão perdidos.</li>
+<li><strong>Sinal de Jam:</strong> um sinal de reforço de 48 bits garante que <strong>todos os nós</strong> percebam a colisão.</li>
+<li><strong>Backoff:</strong> cada nó espera um tempo aleatório antes de tentar de novo. Se todos esperassem o mesmo tempo, colidiriam novamente.</li>
+</ul>
+<h3 id="36-recuo-exponencial-binário-binary-exponential-backoff">3.6 Recuo exponencial binário (<em>Binary Exponential Backoff</em>) </h3>
+<p>Após a <strong>n-ésima colisão consecutiva</strong> do mesmo quadro:</p>
+<ol>
+<li>O nó sorteia um inteiro <strong>K</strong> em {0, 1, 2, …, 2ⁿ − 1}. O limite é n = 10, ou seja, no máximo K ∈ {0, …, 1023}.</li>
+<li>O nó espera <strong>K × 512 tempos de bit</strong> antes de checar o canal. Em Ethernet de 10 Mbps, isso equivale a K × 51,2 µs.</li>
+<li>Após <strong>16 tentativas</strong> frustradas, o quadro é descartado e o erro é informado à camada superior.</li>
+</ol>
+<p><strong>Exemplo de uso do algoritmo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Colisão</th>
+<th>Intervalo de K</th>
+<th>Espera máxima (10 Mbps)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1ª (n = 1)</td>
+<td>{0, 1}</td>
+<td>51,2 µs</td>
+</tr>
+<tr>
+<td>2ª (n = 2)</td>
+<td>{0, 1, 2, 3}</td>
+<td>153,6 µs</td>
+</tr>
+<tr>
+<td>3ª (n = 3)</td>
+<td>{0, …, 7}</td>
+<td>358,4 µs</td>
+</tr>
+</tbody>
+</table>
+<p>Se na 2ª colisão o sorteio resultar em K = 3, a espera será 3 × 51,2 µs = <strong>153,6 µs</strong>.</p>
+<p><strong>Por que "exponencial"?</strong> Com poucos nós disputando, um intervalo pequeno basta. Se as colisões se repetem, é sinal de que há muita disputa, e o intervalo cresce para espalhar as tentativas no tempo. O algoritmo se adapta à carga sem precisar de coordenação central.</p>
+<blockquote>
+<p><strong>Contexto atual:</strong> as redes Ethernet modernas usam switches em <strong>full-duplex</strong>, com caminhos separados para transmitir e receber. Nelas não há colisões e o CSMA/CD fica desativado. Estudá-lo continua importante para entender a arquitetura IEEE 802.3.</p>
+</blockquote>
+<h3 id="37-por-que-o-csmacd-não-funciona-no-wi-fi">3.7 Por que o CSMA/CD não funciona no Wi-Fi </h3>
+<ol>
+<li><strong>Dificuldade de detecção local:</strong> a potência do próprio transmissor encobre qualquer sinal fraco que chegue de outro nó à mesma antena. O nó não consegue "ouvir" a colisão enquanto fala.</li>
+<li><strong>Problema do nó escondido</strong> (<em>hidden node problem</em>): barreiras físicas ou o limite de alcance do rádio impedem que dois nós se escutem, embora ambos alcancem o mesmo <strong>Ponto de Acesso (AP)</strong>.</li>
+</ol>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>[ Nó A ] ──(sinal OK)──&gt; [ Ponto de Acesso ] &lt;──(sinal OK)── [ Nó B ]
+    └────── X  A e B NÃO conseguem se escutar  X ──────┘
+</code></pre><p>Como A e B não se ouvem, ambos acham que o canal está livre, transmitem juntos e os quadros colidem no AP.</p>
+<h3 id="38-csmaca-evitar-em-vez-de-detectar">3.8 CSMA/CA: evitar em vez de detectar </h3>
+<p><strong>CSMA/CA</strong> (<em>Carrier Sense Multiple Access with Collision Avoidance</em>) é o método do Wi-Fi (IEEE 802.11). Como não dá para detectar a colisão, o protocolo <strong>tenta evitá-la</strong> e <strong>confirma cada entrega</strong>.</p>
+<p><strong>Dois intervalos de tempo</strong> controlam a ordem das ações:</p>
+<table>
+<thead>
+<tr>
+<th>Intervalo</th>
+<th>Significado</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DIFS</strong> (<em>Distributed Inter-Frame Space</em>)</td>
+<td>Tempo mínimo de ociosidade antes de um nó tentar transmitir dados</td>
+<td>Evitar que um nó "fure a fila"</td>
+</tr>
+<tr>
+<td><strong>SIFS</strong> (<em>Short Inter-Frame Space</em>)</td>
+<td>Intervalo ultracurto</td>
+<td>Dar prioridade às respostas urgentes, como o <strong>ACK</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fluxo do CSMA/CA:</strong></p>
+<ol>
+<li>O nó escuta o canal. Se ele estiver livre por tempo ≥ DIFS, o nó escolhe um tempo de <em>backoff</em> aleatório e transmite.</li>
+<li>Se estiver ocupado, o nó espera a liberação, aguarda o DIFS e executa a contagem regressiva do <em>backoff</em>.</li>
+<li>O receptor (AP), ao receber o quadro intacto, espera um <strong>SIFS</strong> e envia obrigatoriamente um <strong>ACK</strong>.</li>
+<li>Se o emissor <strong>não recebe o ACK</strong>, assume que houve colisão e <strong>retransmite</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Observação para verificação:</strong> o roteiro descreve o nó escolhendo um <em>backoff</em> mesmo quando o canal está livre por DIFS. Nas descrições mais detalhadas do 802.11, o <em>backoff</em> é aplicado principalmente quando o canal foi encontrado ocupado. Vale confirmar esse detalhe no material de referência da disciplina.</p>
+</blockquote>
+<p><strong>Diferença essencial:</strong> no CSMA/CD, a colisão é <strong>detectada</strong> pela voltagem. No CSMA/CA, ela é <strong>inferida pela ausência do ACK</strong>.</p>
+<h3 id="39-rtscts-e-nav-reservando-o-canal">3.9 RTS/CTS e NAV: reservando o canal </h3>
+<p>Para resolver o nó escondido, o Wi-Fi pode usar a <strong>reserva explícita do meio</strong> com dois quadros pequenos:</p>
+<ul>
+<li><strong>RTS</strong> (<em>Request to Send</em>): "Quero enviar dados e vou precisar do canal por um tempo X".</li>
+<li><strong>CTS</strong> (<em>Clear to Send</em>): "Autorizado; todos fiquem em silêncio pelo tempo X".</li>
+</ul>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>Nó A                     AP                          Nó B
+ |--- RTS (duração X) ---&gt;|                            |
+ |                        |--- CTS (duração X) -------&gt;|
+ |                        |    (B lê e ativa o NAV)    |
+ |&lt;-- CTS ----------------|                            |
+ |=== Quadro de DADOS ===&gt;|                            | B em SILÊNCIO
+ |&lt;-- ACK (após SIFS) ----|                            | durante o NAV
+</code></pre><p>O ponto central é que o <strong>CTS é ouvido por todos que alcançam o AP</strong>, inclusive o nó B, que não ouvia o nó A.</p>
+<p><strong>NAV</strong> (<em>Network Allocation Vector</em>) é um temporizador mantido por cada estação que ouve a reserva. Ele registra por quanto tempo o meio ficará ocupado por outro nó, e a estação não transmite enquanto ele estiver ativo.</p>
+<p><strong>Custo da reserva:</strong> RTS/CTS acrescenta quadros de controle (<em>overhead</em>). Por isso, em roteadores Wi-Fi existe o parâmetro <em>RTS Threshold</em>, que ativa a reserva apenas para quadros de dados grandes.</p>
+<h3 id="310-csmacd--csmaca">3.10 CSMA/CD × CSMA/CA </h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>CSMA/CD (Ethernet)</th>
+<th>CSMA/CA (Wi-Fi 802.11)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Meio físico</strong></td>
+<td>Cabo de cobre / barramento semiduplex</td>
+<td>Ondas de rádio (ar)</td>
+</tr>
+<tr>
+<td><strong>Estratégia</strong></td>
+<td><strong>Detecta</strong> a colisão enquanto transmite</td>
+<td><strong>Evita</strong> a colisão antes de transmitir</td>
+</tr>
+<tr>
+<td><strong>Confirmação (ACK)</strong></td>
+<td>Não usa ACK no enlace (assume sucesso)</td>
+<td><strong>Exige ACK</strong> para cada quadro</td>
+</tr>
+<tr>
+<td><strong>Tratamento de colisão</strong></td>
+<td>Interrompe o envio e emite o sinal de Jam</td>
+<td>Identifica pela ausência do ACK</td>
+</tr>
+<tr>
+<td><strong>Reserva de canal</strong></td>
+<td>Não possui</td>
+<td>Opcional, via RTS/CTS</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-redes-de-computadores-sob-a-perspectiva-de-sistemas-de-informação">4. Redes de Computadores sob a perspectiva de Sistemas de Informação </h2>
+<p>A camada de enlace parece distante do código que você escreve, mas ela faz parte do caminho de toda requisição.</p>
+<ul>
+<li><strong>Aplicações e APIs:</strong> uma chamada a uma API de um notebook em Wi-Fi atravessa a disputa pelo canal. Se o ar está disputado, há esperas e retransmissões, e a latência percebida pela aplicação aumenta.</li>
+<li><strong>Desempenho:</strong> colisões e retransmissões consomem capacidade do canal. Mais dispositivos disputando o mesmo meio significa menos capacidade útil para cada um.</li>
+<li><strong>Infraestrutura de TI:</strong> a migração de hubs para switches full-duplex eliminou colisões na rede cabeada. Em escritórios com muitos usuários, a escolha de cabeamento e switches influencia diretamente a qualidade dos serviços.</li>
+<li><strong>Servidores e nuvem:</strong> servidores em datacenters ficam em enlaces ponto a ponto comutados, sem disputa de meio. A disputa pelo canal é um problema típico do último trecho, o de acesso sem fio.</li>
+<li><strong>Sistemas distribuídos e microsserviços:</strong> a comunicação entre serviços é rápida e previsível quando o enlace é dedicado. O comportamento muda em ambientes sem fio.</li>
+<li><strong>Segurança:</strong> em meios compartilhados, os sinais chegam a todos os nós do alcance, o que reforça a importância de proteger o tráfego nas camadas superiores.</li>
+</ul>
+<blockquote>
+<p><strong>Mensagem central:</strong> a rede não é um "encanamento" separado do software. Ela determina latência, perdas e capacidade, e é parte do ecossistema que faz o sistema funcionar.</p>
+</blockquote>
+<hr>
+<h2 id="5-o-que-você-deve-saber-ao-final-da-aula">5. O que você deve saber ao final da aula </h2>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar o que é uma colisão e por que ela prejudica o desempenho.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo diferenciar enlace ponto a ponto de meio compartilhado.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo diferenciar particionamento de canal, acesso aleatório e revezamento.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar por que o CSMA ainda tem colisões, mesmo escutando antes de transmitir.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo descrever os passos do CSMA/CD, incluindo o sinal de Jam.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo calcular o intervalo e a espera do recuo exponencial binário após a n-ésima colisão.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar por que o CSMA/CD não funciona em redes sem fio.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar o problema do nó escondido e como o RTS/CTS o resolve.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo diferenciar DIFS de SIFS e explicar o papel do ACK e do NAV.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo relacionar o comportamento do Wi-Fi com a latência percebida por uma aplicação.</li>
+</ul>
+<hr>
+<h2 id="6-para-pensar">6. Para pensar </h2>
+<ol>
+<li>Um servidor está ligado a um switch por cabo full-duplex, e um notebook acessa o sistema por Wi-Fi. Em qual dos dois trechos você esperaria encontrar problemas de colisão? Justifique.</li>
+<li>Se o recuo exponencial usasse sempre o mesmo intervalo fixo de espera, o que poderia acontecer com dois nós que colidiram? Por que aumentar o intervalo a cada colisão é uma estratégia inteligente?</li>
+<li>Dois notebooks estão em lados opostos de uma parede, ambos conectados ao mesmo AP. Descreva o que pode dar errado sem RTS/CTS e como a reserva muda a situação.</li>
+<li>Por que o RTS/CTS não é usado em todos os quadros? Em que situação ele compensaria o custo adicional?</li>
+<li>Um usuário reclama que uma aplicação web "trava" apenas no Wi-Fi de uma sala lotada. Que hipóteses relacionadas ao acesso ao meio você investigaria antes de culpar o código da aplicação?</li>
+</ol>
+<hr>
+<h2 id="7-resumo-da-aula">7. Resumo da aula </h2>
+<ul>
+<li>Meios compartilhados exigem um protocolo de acesso ao meio (MAC).</li>
+<li>Colisão é a transmissão simultânea que corrompe os quadros.</li>
+<li>Há três famílias de protocolos MAC: particionamento de canal, acesso aleatório e revezamento.</li>
+<li>O ALOHA transmite sem escutar e tem eficiência teórica máxima de cerca de 18%.</li>
+<li>O CSMA escuta antes de transmitir, mas o atraso de propagação ainda causa colisões.</li>
+<li>O CSMA/CD escuta também durante a transmissão e aborta o quadro ao detectar colisão.</li>
+<li>Após abortar, o nó envia o sinal de Jam (48 bits) e entra em backoff.</li>
+<li>No recuo exponencial binário, K é sorteado em {0, …, 2ⁿ − 1} e a espera é K × 512 tempos de bit.</li>
+<li>Depois de 16 tentativas, o quadro é descartado.</li>
+<li>No Wi-Fi não se detecta colisão, por causa da potência do próprio transmissor e do nó escondido.</li>
+<li>O CSMA/CA evita colisões com DIFS, backoff e ACK enviado após SIFS.</li>
+<li>A falta de ACK indica ao emissor que deve retransmitir.</li>
+<li>RTS/CTS reserva o canal e faz as demais estações ativarem o NAV.</li>
+<li>Ethernet moderna usa switches full-duplex, sem colisões.</li>
+</ul>
+<p><em>Na próxima aula (Aula 25), você verá como o quadro chega à placa de rede correta na rede local: Endereço MAC, ARP e o funcionamento dos switches.</em></p>
+<hr>
+<h2 id="8-glossário">8. Glossário </h2>
+<table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MAC</strong> (<em>Medium Access Control</em>)</td>
+<td>Subcamada de enlace que regula quem transmite e quando em um meio compartilhado</td>
+</tr>
+<tr>
+<td><strong>Colisão</strong></td>
+<td>Transmissão simultânea de dois ou mais nós, que corrompe os quadros</td>
+</tr>
+<tr>
+<td><strong>Meio compartilhado</strong></td>
+<td>Canal físico usado por vários nós ao mesmo tempo</td>
+</tr>
+<tr>
+<td><strong>Acesso aleatório</strong></td>
+<td>Família de protocolos MAC sem controle central, em que os nós competem pelo canal</td>
+</tr>
+<tr>
+<td><strong>ALOHA</strong></td>
+<td>Protocolo que transmite imediatamente e retransmite após colisão</td>
+</tr>
+<tr>
+<td><strong>Carrier Sense</strong></td>
+<td>Ato de escutar o meio antes de transmitir</td>
+</tr>
+<tr>
+<td><strong>Atraso de propagação (τ)</strong></td>
+<td>Tempo que o sinal leva para percorrer o meio</td>
+</tr>
+<tr>
+<td><strong>CSMA/CD</strong></td>
+<td>Acesso com detecção de colisão, usado na Ethernet semiduplex</td>
+</tr>
+<tr>
+<td><strong>Sinal de Jam</strong></td>
+<td>Sinal de 48 bits que reforça a colisão para todos os nós</td>
+</tr>
+<tr>
+<td><strong>Backoff exponencial binário</strong></td>
+<td>Espera aleatória cujo intervalo dobra a cada colisão consecutiva</td>
+</tr>
+<tr>
+<td><strong>Semiduplex / Full-duplex</strong></td>
+<td>Transmissão em um sentido por vez / nos dois sentidos simultaneamente</td>
+</tr>
+<tr>
+<td><strong>CSMA/CA</strong></td>
+<td>Acesso com prevenção de colisão, usado no Wi-Fi</td>
+</tr>
+<tr>
+<td><strong>AP</strong> (Ponto de Acesso)</td>
+<td>Dispositivo que conecta estações sem fio à rede</td>
+</tr>
+<tr>
+<td><strong>Nó escondido</strong></td>
+<td>Situação em que dois nós alcançam o mesmo AP, mas não se escutam</td>
+</tr>
+<tr>
+<td><strong>DIFS / SIFS</strong></td>
+<td>Intervalos de espera antes de dados / antes de respostas prioritárias</td>
+</tr>
+<tr>
+<td><strong>ACK</strong></td>
+<td>Quadro de confirmação de recebimento</td>
+</tr>
+<tr>
+<td><strong>RTS / CTS</strong></td>
+<td>Quadros de pedido e liberação para reservar o canal</td>
+</tr>
+<tr>
+<td><strong>NAV</strong></td>
+<td>Temporizador que indica por quanto tempo o meio estará reservado</td>
+</tr>
+</tbody>
+</table>
+</div>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

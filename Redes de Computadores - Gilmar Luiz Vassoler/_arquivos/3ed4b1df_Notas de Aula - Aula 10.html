@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Notas de Aula para os Alunos</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="notas-de-aula-para-os-alunos">Notas de Aula para os Alunos</h1>
+<h2 id="redes-de-computadores--bacharelado-em-sistemas-de-informação-5º-semestre">Redes de Computadores — Bacharelado em Sistemas de Informação (5º semestre)</h2>
+<p><strong>Aula 10 — Serviços da Camada de Transporte e Princípios de Multiplexação e Demultiplexação de Portas</strong></p>
+<p>Esta aula abre o <strong>Módulo II</strong> da disciplina, dedicado à Camada de Transporte. Você vai entender como o sistema operacional consegue distribuir os dados que chegam pela rede para o aplicativo correto, entre dezenas de programas rodando simultaneamente na mesma máquina.</p>
+<hr>
+<h2 id="1-o-que-você-vai-aprender">1. O que você vai aprender</h2>
+<p>Ao final desta aula, você deverá ser capaz de:</p>
+<ul>
+<li>explicar o papel da Camada de Transporte como responsável pela comunicação <strong>fim-a-fim entre processos</strong>, e não apenas entre máquinas;</li>
+<li>diferenciar o alcance do endereçamento da Camada de Rede (IP, host-a-host) do alcance do endereçamento da Camada de Transporte (portas, processo-a-processo);</li>
+<li>descrever o funcionamento da <strong>multiplexação</strong> (no envio) e da <strong>demultiplexação</strong> (no recebimento);</li>
+<li>diferenciar a demultiplexação <strong>sem conexão</strong> (UDP, baseada em 2 informações) da demultiplexação <strong>orientada a conexão</strong> (TCP, baseada em 4 informações);</li>
+<li>identificar, em uma captura de tráfego no Wireshark, como a Camada de Transporte entrega dados a diferentes soquetes ativos no mesmo endereço IP.</li>
+</ul>
+<hr>
+<h2 id="2-por-que-este-assunto-importa">2. Por que este assunto importa?</h2>
+<p>Imagine que você está com o navegador aberto acessando um site, o WhatsApp Web rodando em outra aba, e um cliente de e-mail sincronizando em segundo plano. Todos esses programas recebem dados pela <strong>mesma placa de rede</strong> e pelo <strong>mesmo endereço IP</strong> do seu computador. Como o sistema operacional sabe entregar cada pacote ao programa certo?</p>
+<p>A resposta está na Camada de Transporte, e mais especificamente no conceito de <strong>porta</strong>. Para um estudante de Sistemas de Informação, entender esse mecanismo é essencial porque ele está por trás de praticamente tudo que você constrói: quando você abre um <code>socket</code> em uma aplicação, configura uma porta em um servidor web, ou depura por que dois serviços de um sistema não conseguem se comunicar, você está lidando diretamente com multiplexação e demultiplexação. Sem esse mecanismo, seria impossível rodar mais de um serviço de rede por computador.</p>
+<hr>
+<h2 id="3-conceitos-fundamentais">3. Conceitos fundamentais</h2>
+<h3 id="31-comunicação-host-a-host-vs-processo-a-processo">3.1 Comunicação host-a-host vs. processo-a-processo</h3>
+<p>A primeira distinção da aula é sobre <strong>até onde</strong> cada camada da pilha TCP/IP consegue &quot;ver&quot;.</p>
+<blockquote>
+<p><strong>Camada de Rede (IP):</strong> entrega dados de um hospedeiro (host) para outro. O protocolo IP não tem nenhuma visibilidade sobre quais programas estão em execução dentro da máquina de destino — ele só sabe levar o pacote até o endereço IP correto.</p>
+</blockquote>
+<blockquote>
+<p><strong>Camada de Transporte (TCP/UDP):</strong> entrega dados de um <strong>processo</strong> de aplicação para outro processo de aplicação. Ela amplia o serviço &quot;host-a-host&quot; oferecido pelo IP para um serviço &quot;processo-a-processo&quot;.</p>
+</blockquote>
+<p>Podemos representar essa hierarquia da seguinte forma:</p>
+<pre><code class="language-text">[ Aplicação A ]             [ Aplicação B ]
+[ Aplicação C ]             [ Aplicação D ]
+       |                           ^
+=====================================================  &lt;- Fronteira de Transporte (Portas)
+[ Transporte ]  =========&gt;  [ Transporte ]              Comunicação Processo-a-Processo
+=====================================================  &lt;- Fronteira de Rede (Endereços IP)
+[  Rede (IP) ]  =========&gt;  [  Rede (IP) ]              Comunicação Host-a-Host
+</code></pre>
+<p>Uma boa forma de fixar essa ideia é pela <strong>analogia do condomínio</strong>: o serviço de correio da cidade (Camada de Rede) só sabe entregar o maço de cartas no endereço do prédio certo. Já o porteiro do prédio (Camada de Transporte) é quem abre a caixa de correspondência e distribui cada carta ao apartamento correto — o &quot;apartamento&quot; aqui representa o processo de aplicação, identificado por uma <strong>porta</strong>.</p>
+<p>Outro detalhe importante mencionado na aula: os protocolos de transporte (TCP e UDP) rodam <strong>exclusivamente nos sistemas finais</strong> (<em>end systems</em>), ou seja, nos computadores de origem e destino. Os roteadores que ficam no meio do caminho da rede não processam a Camada de Transporte — eles só encaminham pacotes com base no endereço IP.</p>
+<h3 id="32-multiplexação-e-demultiplexação">3.2 Multiplexação e Demultiplexação</h3>
+<p>Esses dois termos descrevem, respectivamente, o que acontece no <strong>envio</strong> e no <strong>recebimento</strong> dos dados.</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Onde ocorre</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multiplexação</strong></td>
+<td>No emissor</td>
+<td>Coleta dados de vários soquetes de aplicação, anexa os cabeçalhos de transporte (com portas de origem e destino) e envia os segmentos resultantes para a Camada de Rede.</td>
+</tr>
+<tr>
+<td><strong>Demultiplexação</strong></td>
+<td>No receptor</td>
+<td>Examina os campos do cabeçalho de transporte do segmento recebido para identificar o soquete correto e entrega os dados a esse processo.</td>
+</tr>
+</tbody>
+</table>
+<p>Um <strong>soquete</strong> (<em>socket</em>) é a interface de software que representa o &quot;canal&quot; pelo qual um processo envia e recebe dados de rede. É esse soquete, identificado por informações que veremos a seguir, que permite ao sistema operacional saber qual programa deve receber cada pacote.</p>
+<h3 id="33-demultiplexação-sem-conexão-udp-a-2-tupla">3.3 Demultiplexação sem conexão (UDP): a 2-tupla</h3>
+<p>O UDP utiliza um modelo bastante simplificado de identificação. Um soquete UDP é identificado apenas por:</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Soquete UDP</mtext><mo>=</mo><mo stretchy="false">(</mo><mtext>IP de Destino</mtext><mo separator="true">,</mo><mtext>Porta de Destino</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Soquete UDP} = (\text{IP de Destino}, \text{Porta de Destino})
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Soquete UDP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">IP de Destino</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Porta de Destino</span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>Isso significa que, quando um hospedeiro recebe um datagrama UDP, o sistema operacional lê apenas a <strong>porta de destino</strong> no cabeçalho e encaminha o dado ao soquete associado a essa porta — <strong>independentemente</strong> de qual IP ou porta de origem enviou a mensagem. Na prática:</p>
+<pre><code class="language-text">Datagrama 1: (IP Origem A, Porta Origem 5001) ---&gt; [ Destino: IP X, Porta 9000 ] ---\
+                                                                                     +---&gt; Mesmo Soquete UDP!
+Datagrama 2: (IP Origem B, Porta Origem 7777) ---&gt; [ Destino: IP X, Porta 9000 ] ---/
+</code></pre>
+<p>Ou seja, dois datagramas vindos de origens completamente diferentes caem na <strong>mesma caixa</strong> se apontarem para a mesma porta de destino no mesmo IP. Essa simplicidade tem uma consequência importante: o UDP não distingue remetentes, o que é adequado a serviços em que não há uma &quot;conversa&quot; contínua entre as pontas (voltaremos a esse ponto na Aula 11).</p>
+<h3 id="34-demultiplexação-orientada-a-conexão-tcp-a-4-tupla">3.4 Demultiplexação orientada a conexão (TCP): a 4-tupla</h3>
+<p>O TCP exige uma identificação muito mais rigorosa, porque precisa manter conexões isoladas entre diferentes clientes que, eventualmente, usam as mesmas portas. Um soquete TCP é identificado por:</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Soquete TCP</mtext><mo>=</mo><mo stretchy="false">(</mo><mtext>IP de Origem</mtext><mo separator="true">,</mo><mtext>Porta de Origem</mtext><mo separator="true">,</mo><mtext>IP de Destino</mtext><mo separator="true">,</mo><mtext>Porta de Destino</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Soquete TCP} = (\text{IP de Origem}, \text{Porta de Origem}, \text{IP de Destino}, \text{Porta de Destino})
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Soquete TCP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">IP de Origem</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Porta de Origem</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">IP de Destino</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Porta de Destino</span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>O hospedeiro receptor usa <strong>todos os quatro valores</strong> para direcionar o segmento ao soquete correto. Veja este exemplo:</p>
+<pre><code class="language-text">[ Cliente A (IP 10.0.0.1) ]  -- (Porta Origem 52100 -&gt; Destino 80) --&gt; [ Servidor Web (IP 200.1.1.1) ] -&gt; Soquete TCP 1
+[ Cliente B (IP 10.0.0.2) ]  -- (Porta Origem 52100 -&gt; Destino 80) --&gt; [ Servidor Web (IP 200.1.1.1) ] -&gt; Soquete TCP 2
+</code></pre>
+<p>Note que o Cliente A e o Cliente B usam a <strong>mesma porta de origem</strong> (52100) e apontam para a <strong>mesma porta de destino</strong> (80). No UDP, isso cairia na mesma caixa. No TCP, como o <strong>IP de origem é diferente</strong>, o servidor cria dois soquetes de conexão totalmente distintos. Isso garante que as respostas destinadas ao Cliente A jamais sejam entregues ao Cliente B — uma propriedade essencial para a segurança e a integridade das comunicações.</p>
+<blockquote>
+<p><strong>Por que isso importa na prática?</strong> Essa é exatamente a razão pela qual um servidor web pode atender milhares de clientes simultaneamente na mesma porta 80 ou 443: cada conexão é isolada pela combinação única da 4-tupla.</p>
+</blockquote>
+<h3 id="35-servidores-web-e-soquetes-de-escuta">3.5 Servidores web e soquetes de escuta</h3>
+<p>Servidores de aplicação modernos (como Apache, Nginx, ou aplicações Java/Node) usam uma estrutura em dois níveis:</p>
+<ul>
+<li><strong>Soquete de escuta</strong> (<em>welcoming socket</em>): fica fixo em uma porta conhecida, como 80 ou 443, apenas aguardando novas conexões.</li>
+<li><strong>Soquete de conexão</strong>: quando um cliente inicia o handshake TCP, o servidor aceita a conexão (operação <code>accept()</code>) e cria um <strong>novo soquete</strong>, associado à 4-tupla específica daquele cliente, geralmente atribuindo uma <em>thread</em> ou processo para atendê-lo.</li>
+</ul>
+<p>Esse padrão é o que permite que um mesmo processo servidor gerencie múltiplas conexões simultâneas sem misturar os dados de clientes diferentes.</p>
+<hr>
+<h2 id="4-redes-de-computadores-sob-a-perspectiva-de-sistemas-de-informação">4. Redes de Computadores sob a perspectiva de Sistemas de Informação</h2>
+<p>A multiplexação e a demultiplexação são o elo que conecta diretamente <strong>software de aplicação</strong> e <strong>infraestrutura de rede</strong>. Toda vez que você escreve código que abre um <code>socket</code>, seja em Python, Java ou qualquer outra linguagem, você está interagindo com esse mecanismo da Camada de Transporte.</p>
+<p>Pense em um ambiente de <strong>microsserviços</strong>: cada serviço roda, geralmente, em uma porta diferente na mesma máquina ou container. É a demultiplexação por portas que permite que o sistema operacional (ou o próprio <em>container runtime</em>) direcione as requisições para o serviço certo. Da mesma forma, quando você configura um <strong>balanceador de carga</strong> ou um <strong>proxy reverso</strong>, ele está atuando exatamente na fronteira dessa multiplexação, redirecionando conexões TCP com base em IPs e portas.</p>
+<p>A distinção entre a 2-tupla do UDP e a 4-tupla do TCP também tem implicações diretas em <strong>segurança</strong>: firewalls com inspeção de estado (<em>stateful firewalls</em>) usam justamente a 4-tupla do TCP como base para rastrear o ciclo de vida de cada conexão, decidindo se um pacote pertence a uma conexão legítima já estabelecida ou se é tráfego suspeito.</p>
+<p>Em resumo, a rede não é uma &quot;caixa preta&quot; isolada do software: ela é o mecanismo que viabiliza, na prática, a existência de múltiplos processos, serviços e APIs coexistindo e se comunicando dentro da mesma infraestrutura.</p>
+<hr>
+<h2 id="5-o-que-você-deve-saber-ao-final-da-aula">5. O que você deve saber ao final da aula</h2>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Consigo explicar a diferença entre comunicação host-a-host (Camada de Rede) e processo-a-processo (Camada de Transporte).</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Consigo diferenciar multiplexação (no emissor) de demultiplexação (no receptor).</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Consigo descrever a 2-tupla usada pela demultiplexação UDP.</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Consigo descrever a 4-tupla usada pela demultiplexação TCP.</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Consigo explicar por que dois clientes diferentes podem usar a mesma porta de origem em conexões TCP simultâneas sem conflito.</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Consigo relacionar o conceito de soquete de escuta e soquete de conexão ao funcionamento de servidores web reais.</li>
+</ul>
+<hr>
+<h2 id="6-para-pensar">6. Para pensar</h2>
+<ol>
+<li>Se o UDP identifica soquetes apenas pela 2-tupla (IP e porta de destino), o que acontece se dois processos diferentes na mesma máquina tentarem usar a mesma porta UDP simultaneamente?</li>
+<li>Por que a 4-tupla do TCP é suficiente para garantir isolamento entre conexões, mesmo quando cliente e servidor usam as mesmas portas em conexões distintas?</li>
+<li>Um firewall com inspeção de estado usa a 4-tupla do TCP para rastrear conexões. Como esse mesmo firewall trataria o tráfego UDP, que não possui esse conceito de &quot;conexão estabelecida&quot;?</li>
+<li>Em um sistema baseado em microsserviços, por que é importante que cada serviço utilize uma porta distinta na mesma máquina hospedeira?</li>
+<li>Um servidor web recebe milhares de conexões simultâneas na porta 80. Explique, em termos de soquetes, como ele consegue distinguir e atender a cada cliente sem misturar as respostas.</li>
+</ol>
+<hr>
+<h2 id="7-resumo-da-aula">7. Resumo da aula</h2>
+<ul>
+<li>A Camada de Rede (IP) entrega dados de host para host; a Camada de Transporte entrega de processo para processo.</li>
+<li>Protocolos de transporte rodam apenas nos sistemas finais, nunca nos roteadores intermediários.</li>
+<li>Multiplexação é o processo de reunir dados de vários soquetes e enviá-los como segmentos pela rede.</li>
+<li>Demultiplexação é o processo de examinar o cabeçalho de transporte e entregar os dados ao soquete correto.</li>
+<li>O soquete UDP é identificado apenas pela 2-tupla: IP de destino e porta de destino.</li>
+<li>No UDP, mensagens de origens diferentes destinadas à mesma porta caem no mesmo soquete.</li>
+<li>O soquete TCP é identificado pela 4-tupla: IP de origem, porta de origem, IP de destino e porta de destino.</li>
+<li>No TCP, conexões de clientes diferentes usando as mesmas portas geram soquetes distintos, garantindo isolamento.</li>
+<li>Servidores web usam um soquete de escuta fixo (porta 80/443) e criam soquetes de conexão individuais para cada cliente aceito.</li>
+<li>A demultiplexação UDP não gera estado de conexão (<code>ESTABLISHED</code>); a demultiplexação TCP sim.</li>
+<li>Ferramentas como o Wireshark e comandos <code>netstat</code>/<code>ss</code> permitem observar na prática as portas e conexões ativas em um sistema.</li>
+<li>A 4-tupla do TCP é a base para firewalls com inspeção de estado (<em>stateful firewalls</em>).</li>
+</ul>
+<hr>
+<h2 id="8-glossário">8. Glossário</h2>
+<p><strong>Camada de Transporte:</strong> camada da pilha TCP/IP responsável pela comunicação lógica entre processos de aplicação em hospedeiros distintos.</p>
+<p><strong>Soquete (<em>socket</em>):</strong> interface de software usada por um processo para enviar e receber dados através da rede.</p>
+<p><strong>Multiplexação:</strong> processo de reunir dados de múltiplos soquetes, adicionar os cabeçalhos de transporte e enviá-los como segmentos para a Camada de Rede.</p>
+<p><strong>Demultiplexação:</strong> processo de examinar o cabeçalho de transporte de um segmento recebido para entregá-lo ao soquete correto.</p>
+<p><strong>Porta:</strong> número que identifica um processo de aplicação específico dentro de um hospedeiro, usado pela Camada de Transporte.</p>
+<p><strong>2-tupla (UDP):</strong> combinação de IP de destino e porta de destino usada para identificar um soquete UDP.</p>
+<p><strong>4-tupla (TCP):</strong> combinação de IP de origem, porta de origem, IP de destino e porta de destino usada para identificar um soquete TCP.</p>
+<p><strong>Soquete de escuta (<em>welcoming socket</em>):</strong> soquete fixo em uma porta conhecida (como 80 ou 443) usado por um servidor para aceitar novas conexões.</p>
+<p><strong>Soquete de conexão:</strong> soquete criado especificamente para atender a uma conexão TCP já estabelecida, associado a uma 4-tupla única.</p>
+<p><strong>Stateful firewall (firewall com inspeção de estado):</strong> firewall que rastreia o ciclo de vida de conexões TCP com base na 4-tupla de IPs e portas.</p>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>

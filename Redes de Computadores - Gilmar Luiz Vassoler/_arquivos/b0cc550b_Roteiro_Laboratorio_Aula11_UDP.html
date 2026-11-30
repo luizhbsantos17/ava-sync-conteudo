@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roteiro_Laboratorio_Aula12_UDP.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="roteiro-de-laboratório--aula-11-protocolo-udp-na-prática">Roteiro de Laboratório — Aula 11: Protocolo UDP na Prática</h1>
+<h2 id="ficha-técnica">Ficha técnica</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disciplina</strong></td>
+<td>Redes de Computadores</td>
+</tr>
+<tr>
+<td><strong>Período</strong></td>
+<td>Bacharelado em Sistemas de Informação — 5º semestre</td>
+</tr>
+<tr>
+<td><strong>Aula de referência</strong></td>
+<td>Aula 11 — Transporte Não Confiável e Sem Conexão: o Protocolo UDP</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="objetivos-de-aprendizagem">Objetivos de aprendizagem</h2>
+<p>Ao final do laboratório, o aluno deverá ser capaz de:</p>
+<ul>
+<li>Capturar e inspecionar datagramas UDP reais usando Wireshark, identificando os quatro campos do cabeçalho.</li>
+<li>Verificar experimentalmente o status do checksum UDP e relacioná-lo ao algoritmo de complemento de 1 apresentado em aula.</li>
+<li>Implementar um par cliente/servidor UDP em Python, evidenciando a ausência de handshake e de confirmação de entrega.</li>
+<li>Simular perda de pacotes em UDP e observar, na prática, por que a aplicação (não o protocolo) precisa tratar essa perda.</li>
+<li>Comparar quantitativamente o overhead de cabeçalho do UDP (8 bytes) com o do TCP (20-60 bytes).</li>
+</ul>
+<hr>
+<h2 id="preparação-do-ambiente-antes-da-aula">Preparação do ambiente (antes da aula)</h2>
+<p>O professor deve verificar, em pelo menos uma máquina piloto, os itens abaixo:</p>
+<ol>
+<li>Wireshark instalado no Windows 11, com permissão de captura em interfaces &quot;Npcap&quot;.</li>
+<li>WSL com Ubuntu 24.04 instalado e atualizado (<code>wsl --list --verbose</code> no PowerShell deve mostrar a distro em versão 2).</li>
+<li>Dentro do WSL: Python 3 disponível (<code>python3 --version</code>) e pacotes <code>netcat-openbsd</code> e <code>tcpdump</code> instalados.</li>
+<li>Importante: como o WSL2 roda em uma rede virtualizada, o tráfego gerado dentro dele <strong>não aparece</strong> nas interfaces físicas comuns do Wireshark no Windows. É necessário selecionar a interface <strong><code>vEthernet (WSL)</code></strong> (ou <code>vEthernet (WSL (Hyper-V firewall))</code>, dependendo da build) na lista de captura do Wireshark para enxergar o tráfego originado no Ubuntu.</li>
+</ol>
+<p>Comando para instalar as dependências no WSL, caso necessário:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">sudo</span> apt update
+<span class="hljs-built_in">sudo</span> apt install -y python3 netcat-openbsd tcpdump
+</div></code></pre>
+<hr>
+<h2 id="atividade-1--capturando-e-dissecando-dns-sobre-udp-20-min">Atividade 1 — Capturando e dissecando DNS sobre UDP (20 min)</h2>
+<p><strong>Objetivo:</strong> reproduzir, de forma autônoma, a captura de tráfego DNS demonstrada em aula e extrair os quatro campos do cabeçalho UDP.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>
+<p>Abra o <strong>Wireshark no Windows</strong> e inicie a captura na interface de rede ativa (ex: Wi-Fi ou Ethernet do laboratório).</p>
+</li>
+<li>
+<p>No campo de filtro de exibição, digite:</p>
+<pre class="hljs"><code><div>udp.port == 53
+</div></code></pre>
+</li>
+<li>
+<p>Abra o terminal do <strong>WSL (Ubuntu)</strong> e execute três consultas distintas:</p>
+<pre class="hljs"><code><div>nslookup ifes.edu.br
+nslookup github.com
+nslookup wikipedia.org
+</div></code></pre>
+</li>
+<li>
+<p>Pare a captura no Wireshark. Selecione um pacote <code>Standard query</code> (requisição) e outro <code>Standard query response</code> (resposta) para o mesmo domínio.</p>
+</li>
+<li>
+<p>Expanda a árvore <strong>User Datagram Protocol</strong> em ambos os pacotes.</p>
+</li>
+</ol>
+<h3 id="questões-para-o-relatório">Questões para o relatório</h3>
+<ul>
+<li>Preencha a tabela abaixo com os valores observados para a consulta e para a resposta de um mesmo domínio:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Pacote de requisição</th>
+<th>Pacote de resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source Port</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Destination Port</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Length</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Checksum Status</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A porta de origem da requisição é a mesma porta de destino da resposta? Explique por que isso é necessário mesmo sem existir uma &quot;conexão&quot; estabelecida.</li>
+<li>Quantos bytes de dados da aplicação DNS existem no pacote de resposta, descontando os 8 bytes do cabeçalho UDP?</li>
+</ul>
+<hr>
+<h2 id="atividade-2--checksum-na-prática-17-min">Atividade 2 — Checksum na prática (17 min)</h2>
+<p><strong>Objetivo:</strong> relacionar o algoritmo de complemento de 1 (visto em aula) com o campo <code>Checksum</code> observado no Wireshark, e discutir os limites da detecção de erros.</p>
+<h3 id="parte-a--observando-o-checksum-real-7-min">Parte A — Observando o checksum real (7 min)</h3>
+<ol>
+<li>Reaproveitando a captura da Atividade 1, clique com o botão direito em um pacote UDP e selecione <strong>Follow &gt; UDP Stream</strong> para visualizar o payload bruto.</li>
+<li>Anote o valor de <code>[Checksum Status: Good]</code>. Se o Wireshark exibir <code>[Checksum Status: Unverified]</code>, ative em <strong>Edit &gt; Preferences &gt; Protocols &gt; UDP &gt; &quot;Validate the UDP checksum if possible&quot;</strong>.</li>
+</ol>
+<h3 id="parte-b--calculando-um-checksum-simplificado-em-python-10-min">Parte B — Calculando um checksum simplificado em Python (10 min)</h3>
+<p>No terminal do WSL, crie o arquivo <code>checksum_udp.py</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">def</span> <span class="hljs-title function_">checksum16</span>(<span class="hljs-params">data: <span class="hljs-built_in">bytes</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(data) % <span class="hljs-number">2</span>:
+        data += <span class="hljs-string">b&#x27;\x00&#x27;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(data), <span class="hljs-number">2</span>):
+        word = (data[i] &lt;&lt; <span class="hljs-number">8</span>) + data[i + <span class="hljs-number">1</span>]
+        total += word
+        total = (total &amp; <span class="hljs-number">0xFFFF</span>) + (total &gt;&gt; <span class="hljs-number">16</span>)  <span class="hljs-comment"># soma o vai-um (carry)</span>
+    <span class="hljs-keyword">return</span> (~total) &amp; <span class="hljs-number">0xFFFF</span>  <span class="hljs-comment"># complemento de 1</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">verificar_checksum16</span>(<span class="hljs-params">data: <span class="hljs-built_in">bytes</span>, checksum: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(data) % <span class="hljs-number">2</span>:
+        data += <span class="hljs-string">b&#x27;\x00&#x27;</span>
+    data += checksum.to_bytes(<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;big&#x27;</span>)
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(data), <span class="hljs-number">2</span>):
+        word = (data[i] &lt;&lt; <span class="hljs-number">8</span>) + data[i + <span class="hljs-number">1</span>]
+        total += word
+        total = (total &amp; <span class="hljs-number">0xFFFF</span>) + (total &gt;&gt; <span class="hljs-number">16</span>)
+    <span class="hljs-keyword">return</span> total &amp; <span class="hljs-number">0xFFFF</span>
+
+
+payload = <span class="hljs-string">b&quot;Ola, este e um datagrama UDP de teste&quot;</span>
+cs = checksum16(payload)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Checksum calculado: <span class="hljs-subst">{<span class="hljs-built_in">hex</span>(cs)}</span>&quot;</span>)
+
+<span class="hljs-comment"># Verificacao: somando o payload + checksum, o resultado deve ser 0xFFFF</span>
+verificacao = verificar_checksum16(payload, cs)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Verificacao (deve ser 0xffff): <span class="hljs-subst">{<span class="hljs-built_in">hex</span>(verificacao)}</span>&quot;</span>)
+
+<span class="hljs-comment"># Simulando corrupcao de 1 bit no payload</span>
+payload_corrompido = <span class="hljs-built_in">bytearray</span>(payload)
+payload_corrompido[<span class="hljs-number">0</span>] ^= <span class="hljs-number">0b00000001</span>
+resultado_corrompido = verificar_checksum16(
+    <span class="hljs-built_in">bytes</span>(payload_corrompido), cs
+)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Verificacao com bit corrompido (nao deve ser 0xffff): <span class="hljs-subst">{<span class="hljs-built_in">hex</span>(resultado_corrompido)}</span>&quot;</span>)
+</div></code></pre>
+<p>Execute com <code>python3 checksum_udp.py</code> e registre as três saídas no relatório.</p>
+<h3 id="questões-para-o-relatório-1">Questões para o relatório</h3>
+<ul>
+<li>O resultado da verificação sem corrupção bateu com <code>0xffff</code>? E com o bit invertido?</li>
+<li>Pesquise e explique: existe algum tipo de corrupção de bits que o checksum de complemento de 1 <strong>não</strong> consegue detectar (dica: pense em erros que se cancelam na soma).</li>
+<li>Segundo a nota pedagógica da Aula 12, o preenchimento do checksum é opcional em IPv4 e obrigatório em IPv6. Por que essa mudança foi necessária?</li>
+</ul>
+<hr>
+<h2 id="atividade-3--clienteservidor-udp-em-python-a-ausência-de-handshake-20-min">Atividade 3 — Cliente/Servidor UDP em Python: a ausência de handshake (20 min)</h2>
+<p><strong>Objetivo:</strong> implementar sockets UDP e comprovar, na prática, que não há estabelecimento de conexão antes do envio de dados.</p>
+<h3 id="passo-a-passo-1">Passo a passo</h3>
+<p>No WSL, crie dois arquivos.</p>
+<p><code>servidor_udp.py</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> socket
+<span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime
+
+HOST, PORT = <span class="hljs-string">&quot;0.0.0.0&quot;</span>, <span class="hljs-number">9999</span>
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.bind((HOST, PORT))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Servidor UDP escutando em <span class="hljs-subst">{HOST}</span>:<span class="hljs-subst">{PORT}</span>&quot;</span>)
+
+<span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+    dados, endereco = sock.recvfrom(<span class="hljs-number">2048</span>)
+    agora = datetime.now().strftime(<span class="hljs-string">&quot;%H:%M:%S.%f&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;[<span class="hljs-subst">{agora}</span>] Recebido de <span class="hljs-subst">{endereco}</span>: <span class="hljs-subst">{dados.decode()}</span>&quot;</span>)
+    resposta = <span class="hljs-string">f&quot;ACK da aplicacao: &#x27;<span class="hljs-subst">{dados.decode()}</span>&#x27; recebido&quot;</span>.encode()
+    sock.sendto(resposta, endereco)
+</div></code></pre>
+<p><code>cliente_udp.py</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> socket
+<span class="hljs-keyword">import</span> sys
+
+HOST, PORT = <span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">9999</span>
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.settimeout(<span class="hljs-number">3</span>)
+
+mensagem = sys.argv[<span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(sys.argv) &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;Ola, servidor!&quot;</span>
+sock.sendto(mensagem.encode(), (HOST, PORT))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Mensagem enviada. Nenhum handshake foi realizado antes deste envio.&quot;</span>)
+
+<span class="hljs-keyword">try</span>:
+    resposta, _ = sock.recvfrom(<span class="hljs-number">2048</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resposta recebida: <span class="hljs-subst">{resposta.decode()}</span>&quot;</span>)
+<span class="hljs-keyword">except</span> socket.timeout:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Timeout: nenhuma resposta recebida (o UDP nao teria como avisar).&quot;</span>)
+</div></code></pre>
+<ol>
+<li>Em um terminal do WSL, execute <code>python3 servidor_udp.py</code>.</li>
+<li>Em um <strong>segundo</strong> terminal WSL, execute <code>python3 cliente_udp.py &quot;Teste Aula 12&quot;</code>.</li>
+<li>Enquanto o teste ocorre, abra o Wireshark selecione a interface <strong><code>loopback</code></strong> e capture com o filtro <code>udp.port == 9999</code>. Nota: se você abrir o Wireshark no Windows, selecione a interface <strong><code>vEthernet (WSL)</code></strong>.</li>
+<li>Observe no Wireshark que existem apenas dois pacotes (requisição e resposta), sem qualquer sequência de handshake prévia como ocorre no TCP.</li>
+<li>Encerre o servidor com <code>Ctrl+C</code> e repita o envio do cliente. Observe a mensagem de timeout: o socket UDP não recebe nenhum aviso de erro do protocolo informando que o destino está indisponível.</li>
+</ol>
+<h3 id="questões-para-o-relatório-2">Questões para o relatório</h3>
+<ul>
+<li>Quantos pacotes trafegaram na rede para completar essa troca de mensagem? Compare mentalmente com os 3 pacotes mínimos de um handshake TCP (SYN, SYN-ACK, ACK) que ocorreriam antes de qualquer dado ser enviado.</li>
+<li>Quando o servidor estava desligado, o sistema operacional ou o protocolo UDP informaram o cliente sobre a falha? O que isso implica sobre a responsabilidade da camada de aplicação?</li>
+</ul>
+<hr>
+<h2 id="atividade-4--simulando-perda-de-pacotes-e-head-of-line-blocking-20-min">Atividade 4 — Simulando perda de pacotes e Head-of-Line Blocking (20 min)</h2>
+<p><strong>Objetivo:</strong> reproduzir experimentalmente por que a perda de um datagrama UDP não trava a entrega dos demais, ao contrário do que ocorreria em um fluxo TCP ordenado.</p>
+<h3 id="passo-a-passo-2">Passo a passo</h3>
+<p>Crie <code>streaming_udp.py</code> no WSL, simulando um &quot;streaming&quot; de 20 quadros numerados, com descarte artificial de alguns pacotes no lado do servidor (simulando perda de rede):</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> socket
+<span class="hljs-keyword">import</span> time
+<span class="hljs-keyword">import</span> random
+
+HOST, PORT = <span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">9998</span>
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+TAXA_PERDA = <span class="hljs-number">0.2</span>  <span class="hljs-comment"># 20% de chance de &quot;perda&quot; simulada</span>
+
+<span class="hljs-keyword">for</span> quadro <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">21</span>):
+    <span class="hljs-keyword">if</span> random.random() &lt; TAXA_PERDA:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;[EMISSOR] Quadro <span class="hljs-subst">{quadro}</span> descartado (simulando perda de rede)&quot;</span>)
+        <span class="hljs-keyword">continue</span>
+    mensagem = <span class="hljs-string">f&quot;QUADRO <span class="hljs-subst">{quadro:02d}</span>&quot;</span>.encode()
+    sock.sendto(mensagem, (HOST, PORT))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;[EMISSOR] Enviado: <span class="hljs-subst">{mensagem.decode()}</span>&quot;</span>)
+    time.sleep(<span class="hljs-number">0.1</span>)
+</div></code></pre>
+<p>Crie <code>receptor_streaming.py</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> socket
+
+HOST, PORT = <span class="hljs-string">&quot;0.0.0.0&quot;</span>, <span class="hljs-number">9998</span>
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.bind((HOST, PORT))
+sock.settimeout(<span class="hljs-number">2</span>)
+
+recebidos = []
+<span class="hljs-keyword">try</span>:
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        dados, _ = sock.recvfrom(<span class="hljs-number">1024</span>)
+        recebidos.append(dados.decode())
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;[RECEPTOR] Chegou: <span class="hljs-subst">{dados.decode()}</span>&quot;</span>)
+<span class="hljs-keyword">except</span> socket.timeout:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\nFim da transmissao (sem novos quadros por 2s).&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total de quadros recebidos: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(recebidos)}</span> de 20 enviados na origem.&quot;</span>)
+</div></code></pre>
+<ol>
+<li>Execute primeiro <code>python3 receptor_streaming.py</code> em um terminal.</li>
+<li>Execute em seguida <code>python3 streaming_udp.py</code> em outro terminal.</li>
+<li>Observe que o receptor continua exibindo os quadros seguintes mesmo quando um quadro intermediário foi &quot;perdido&quot; — não há nenhuma pausa ou bloqueio esperando a retransmissão do quadro faltante.</li>
+<li>Repita o experimento alterando <code>TAXA_PERDA</code> para <code>0.0</code> e depois para <code>0.5</code>, comparando os totais recebidos.</li>
+</ol>
+<h3 id="questões-para-o-relatório-3">Questões para o relatório</h3>
+<ul>
+<li>Quantos quadros chegaram ao receptor em cada rodada? A ordem dos quadros recebidos ficou correta mesmo havendo perdas?</li>
+<li>Se este fosse um fluxo de vídeo real, o que aconteceria na tela do usuário quando um quadro se perde? Relacione com o conceito de <strong>Head-of-Line Blocking</strong> discutido em aula.</li>
+<li>Reescreva mentalmente este cenário assumindo TCP no lugar do UDP: o que mudaria no comportamento do receptor diante de uma perda?</li>
+</ul>
+<hr>
+<h2 id="atividade-5--udp-vs-tcp-overhead-e-captura-comparativa-10-min">Atividade 5 — UDP vs. TCP: overhead e captura comparativa (10 min)</h2>
+<p><strong>Objetivo:</strong> quantificar a economia de banda do UDP frente ao TCP e visualizar a diferença de complexidade nas árvores de protocolo do Wireshark.</p>
+<h3 id="passo-a-passo-3">Passo a passo</h3>
+<ol>
+<li>Com o Wireshark ainda capturando na interface do laboratório, acesse no navegador do Windows um site qualquer via HTTPS (gera tráfego TCP) e, em seguida, no terminal WSL, rode novamente <code>nslookup</code> para qualquer domínio (gera tráfego UDP).</li>
+<li>Filtre por <code>tcp.port == 443</code> e selecione um pacote SYN inicial. Expanda a árvore <strong>Transmission Control Protocol</strong> e anote o tamanho do cabeçalho (<code>Header Length</code>).</li>
+<li>Filtre por <code>udp.port == 53</code> e compare com a árvore <strong>User Datagram Protocol</strong> já analisada na Atividade 1.</li>
+</ol>
+<h3 id="tabela-comparativa-a-preencher">Tabela comparativa a preencher</h3>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>UDP</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho mínimo do cabeçalho</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handshake antes do envio de dados</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Confirmações (ACKs) de recebimento</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Retransmissão automática de perdas</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ordenação garantida</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="questão-de-síntese">Questão de síntese</h3>
+<ul>
+<li>Considerando os resultados numéricos obtidos, calcule a economia percentual de overhead de cabeçalho do UDP em relação ao TCP no cenário mais comum (cabeçalho TCP de 20 bytes sem opções).</li>
+</ul>
+<hr>
+<h2 id="encerramento-e-checklist-de-entrega-5-min">Encerramento e checklist de entrega (5 min)</h2>
+<p>Cada dupla deve entregar, ao final da aula, um único documento (PDF ou Markdown) contendo:</p>
+<ol>
+<li>As tabelas e capturas de tela solicitadas nas Atividades 1, 2 e 5.</li>
+<li>As respostas às questões de cada atividade.</li>
+<li>Um print do terminal mostrando a execução completa da Atividade 4 com pelo menos duas taxas de perda diferentes.</li>
+<li>Um parágrafo curto (5-8 linhas) relacionando os resultados práticos observados hoje com os conceitos teóricos da Aula 12 (filosofia <em>best-effort</em>, cabeçalho de 8 bytes, checksum, ausência de controle de fluxo/congestionamento).</li>
+</ol>
+<p><strong>Gancho para a próxima aula:</strong> o professor reforça que, na Aula 13, os mesmos experimentos serão refeitos com sockets <strong>TCP</strong>, permitindo comparar diretamente o handshake de 3 vias, os ACKs e a retransmissão automática que hoje estiveram ausentes.</p>
+<hr>
+<h2 id="notas-para-o-professor">Notas para o professor</h2>
+<ul>
+<li>Se algum desktop não exibir a interface <code>vEthernet (WSL)</code> no Wireshark, reinicie o serviço WSL (<code>wsl --shutdown</code> no PowerShell) e reabra o terminal Ubuntu antes de tentar novamente.</li>
+<li>Caso a rede do laboratório bloqueie portas altas (ex: 9998/9999) entre processos locais, isso não deve ocorrer pois o tráfego cliente-servidor da Atividade 3 e 4 é feito via <code>127.0.0.1</code> (loopback), sem passar pelo firewall de rede.</li>
+<li>Para turmas mais avançadas, sugere-se pedir a implementação de um mecanismo simples de ACK e retransmissão por cima do UDP na Atividade 4, evidenciando como protocolos como o QUIC reconstroem confiabilidade na camada de aplicação.</li>
+<li>Tempo é apertado (100 min): se a turma for grande, considere formar trios em vez de duplas para acelerar a etapa de configuração do ambiente.</li>
+</ul>
+
+</body>
+</html>

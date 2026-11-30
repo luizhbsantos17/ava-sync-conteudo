@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>3.4_redes_roteiro de laboratorio.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="roteiro-de-laboratório--módulo-34">Roteiro de Laboratório — Módulo 3.4</h1>
+<h2 id="transporte-confiável-orientado-à-conexão-dissecando-o-tcp-com-wireshark-netstatss-e-sockets-brutos">Transporte Confiável Orientado à Conexão: Dissecando o TCP com Wireshark, <code>netstat</code>/<code>ss</code> e sockets brutos</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disciplina</strong></td>
+<td>Redes de Computadores</td>
+</tr>
+<tr>
+<td><strong>Curso</strong></td>
+<td>Bacharelado em Sistemas de Informação – 5º semestre</td>
+</tr>
+<tr>
+<td><strong>Duração total</strong></td>
+<td>100 minutos</td>
+</tr>
+<tr>
+<td><strong>Pré-requisito teórico</strong></td>
+<td>Segmento TCP, Three-Way Handshake, 4-Way Teardown, <code>TIME_WAIT</code></td>
+</tr>
+<tr>
+<td><strong>Ambiente</strong></td>
+<td>Desktop Windows 11 + WSL2 (Ubuntu 24.04), com acesso à internet</td>
+</tr>
+<tr>
+<td><strong>Ferramentas</strong></td>
+<td>Wireshark (nativo Windows), PowerShell/CMD, terminal WSL (bash), <code>curl</code>, <code>netstat</code>, <code>ss</code>, <code>nc</code>/<code>ncat</code>, <code>python3</code></td>
+</tr>
+<tr>
+<td><strong>Modalidade</strong></td>
+<td>Prática guiada, em duplas</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="1-objetivos-de-aprendizagem">1. Objetivos de Aprendizagem</h2>
+<p>Ao final desta prática, o(a) estudante será capaz de:</p>
+<ol>
+<li>Capturar e interpretar, com o Wireshark, o <strong>Three-Way Handshake</strong> (<code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>) de uma conexão TCP real.</li>
+<li>Identificar no cabeçalho capturado os campos <strong>Sequence Number</strong>, <strong>Acknowledgment Number</strong>, <strong>Window Size</strong> e as <strong>Flags</strong> de controle, distinguindo números relativos de números absolutos (32 bits).</li>
+<li>Observar o <strong>4-Way Teardown</strong> (<code>FIN</code>/<code>ACK</code>) e localizar o estado <code>TIME_WAIT</code> no sistema operacional.</li>
+<li>Comparar a visão da pilha TCP no <strong>Windows</strong> (<code>netstat</code>) com a visão no <strong>WSL/Linux</strong> (<code>ss</code>), reconhecendo que são duas pilhas de rede distintas.</li>
+<li>Provocar deliberadamente um pacote com a flag <code>RST</code> e explicar por que ele ocorre.</li>
+</ol>
+<hr>
+<h2 id="2-preparação-do-ambiente">2. Preparação do Ambiente</h2>
+<ol>
+<li>Verificar se o <strong>WSL2 com Ubuntu 24.04</strong> está ativo: abrir PowerShell e rodar <code>wsl -l -v</code> para confirmar a versão 2.</li>
+<li>Dentro do WSL, garantir os pacotes básicos:<pre class="hljs"><code><div><span class="hljs-built_in">sudo</span> apt update &amp;&amp; <span class="hljs-built_in">sudo</span> apt install -y curl netcat-openbsd iproute2 python3 Wireshark
+</div></code></pre>
+</li>
+<li>Verificar que o <strong>Wireshark</strong> está instalado no Ubuntu 24.04 com permissão de captura em modo promíscuo (Npcap instalado).<pre class="hljs"><code><div><span class="hljs-comment"># WSL (bash)</span>
+<span class="hljs-built_in">sudo</span> wireshark
+</div></code></pre>
+</li>
+<li>Confirmar acesso à internet em ambos os ambientes:<pre class="hljs"><code><div><span class="hljs-comment"># WSL (bash)</span>
+curl -o /dev/null -s -w <span class="hljs-string">&quot;Status: %{http_code}\n&quot;</span> https://www.ifes.edu.br
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="4-atividade-1--capturando-o-three-way-handshake">4. Atividade 1 — Capturando o Three-Way Handshake</h2>
+<p><strong>Objetivo:</strong> obter uma captura própria do handshake e localizar os três pacotes.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Abra o Wireshark:</li>
+</ol>
+<pre class="hljs"><code><div>   # WSL (bash)
+   sudo wireshark &amp;
+</div></code></pre>
+<ol start="2">
+<li>Selecione a interface de rede ativa (eth0) e inicie a captura.</li>
+<li>Aplique o filtro <code>tcp.flags.syn == 1</code> de exibição na interface do Wireshark:</li>
+<li>No WSL, gere uma nova conexão TCP limpa:<pre class="hljs"><code><div># WSL (bash)
+curl http://ifsp.edu.br
+</div></code></pre>
+</li>
+<li>Pare a captura. Você deve ver um par <code>SYN</code> / <code>SYN-ACK</code>, seguido do <code>ACK</code> final (que pode não ter a flag <code>SYN</code>, então remova temporariamente o filtro para ver o terceiro pacote).</li>
+<li>Clique no primeiro pacote (<code>SYN</code>) e, no painel de detalhes, expanda <strong>Transmission Control Protocol</strong>.</li>
+</ol>
+<h3 id="perguntas-para-registrar-no-relatório">Perguntas para registrar no relatório</h3>
+<ul>
+<li>Qual é o valor de <code>Seq</code> no pacote <code>SYN</code> do cliente? E qual é o <code>Ack</code> no pacote <code>SYN-ACK</code> do servidor? Existe a relação <code>Ack = Seq_cliente + 1</code>?</li>
+<li>Qual porta de origem o cliente escolheu (porta efêmera)? Qual porta de destino foi usada pelo servidor HTTP?</li>
+<li>No terceiro pacote (<code>ACK</code> final do handshake), o campo <em>Len</em> do TCP é maior que zero? O que isso indica sobre o conteúdo desse pacote (dica: revise a nota pedagógica sobre concatenação de <code>ACK</code> + requisição HTTP)?</li>
+</ul>
+<hr>
+<h2 id="5-atividade-2--dissecando-o-cabeçalho-tcp">5. Atividade 2 — Dissecando o Cabeçalho TCP</h2>
+<p><strong>Objetivo:</strong> visualizar os números de sequência absolutos (32 bits reais) e as flags bit a bit.</p>
+<h3 id="passo-a-passo-1">Passo a passo</h3>
+<ol>
+<li>Em <strong>Edit → Preferences → Protocols → TCP</strong>, desmarque <strong>&quot;Relative sequence numbers&quot;</strong>.</li>
+<li>Repita a captura do handshake (nova requisição <code>curl</code>) e observe os valores brutos, como <code>Seq = 3847291048</code> em vez de <code>Seq = 0</code>.</li>
+<li>Expanda a árvore <strong>Flags</strong> no pacote <code>SYN-ACK</code> e confira bit a bit quais estão marcadas (<code>SYN</code> e <code>ACK</code>).</li>
+<li>Expanda a árvore <strong>Options</strong> e localize o <strong>Maximum Segment Size (MSS)</strong> e o <strong>Window Scale</strong> negociados.</li>
+<li>No pacote de resposta HTTP (depois do handshake), observe o campo <strong>Window Size</strong> e registre o valor.</li>
+</ol>
+<h3 id="exercício-de-cálculo-fazer-no-caderno-ou-planilha">Exercício de cálculo (fazer no caderno ou planilha)</h3>
+<p>Considerando um arquivo de 500.000 bytes e um MSS de 1.460 bytes (valor comumente observado no Ethernet):</p>
+<ul>
+<li>Quantos segmentos completos de dados serão necessários para transmitir o arquivo?</li>
+<li>Qual será o <code>Sequence Number</code> do último segmento?</li>
+<li>Qual será o valor final do <code>Acknowledgment Number</code> enviado pelo receptor confirmando o recebimento total?</li>
+</ul>
+<h3 id="perguntas-para-registrar-no-relatório-1">Perguntas para registrar no relatório</h3>
+<ul>
+<li>Qual foi o MSS realmente negociado na sua captura? É igual ao valor teórico de 1.460 bytes? Por quê pode variar?</li>
+<li>O <code>Window Size</code> observado no seu tráfego real é fixo ou muda entre pacotes? O que isso sugere sobre o controle de fluxo em tempo real?</li>
+</ul>
+<hr>
+<h2 id="6-atividade-3--encerramento-de-conexão-e-time_wait">6. Atividade 3 — Encerramento de Conexão e <code>TIME_WAIT</code></h2>
+<p><strong>Objetivo:</strong> observar o 4-Way Teardown e localizar o estado <code>TIME_WAIT</code> no sistema operacional real.</p>
+<h3 id="passo-a-passo-2">Passo a passo</h3>
+<ol>
+<li>No Wireshark, aplique o filtro:<pre class="hljs"><code><div>tcp.flags.fin == 1 || tcp.flags.reset == 1
+</div></code></pre>
+</li>
+<li>No Ubuntu, gere uma conexão de vida curta usando <code>curl</code> com a opção que fecha a conexão logo após a resposta:<pre class="hljs"><code><div># WSL (bash)
+curl -v --no-keepalive http://ifsp.edu.br
+</div></code></pre>
+</li>
+<li>Observe na captura a sequência de pacotes <code>FIN</code> e <code>ACK</code> (pode haver variações: alguns servidores enviam <code>FIN, ACK</code> combinados).</li>
+<li>Após a execução do <code>curl</code>, rode:<pre class="hljs"><code><div>curl http://ifsp.edu.br
+ss -tan | grep -E <span class="hljs-string">&quot;TIME-WAIT|ESTAB&quot;</span>
+</div></code></pre>
+</li>
+</ol>
+<blockquote>
+<p>Dica: você pode monitoriar as conexões a cada meio segundo utilizando o comando <code>watch -n 0.5 &quot;ss -tan | grep TIME&quot;</code></p>
+</blockquote>
+<h3 id="perguntas-para-registrar-no-relatório-2">Perguntas para registrar no relatório</h3>
+<ul>
+<li>Você conseguiu capturar uma conexão em estado <code>TIME_WAIT</code> no WSL? Quanto tempo ela permaneceu visível nas sucessivas execuções de <code>ss</code>?</li>
+</ul>
+<hr>
+<h2 id="7-atividade-4--provocando-um-rst-com-sockets-brutos">7. Atividade 4 — Provocando um <code>RST</code> com Sockets Brutos</h2>
+<p><strong>Objetivo:</strong> reproduzir a demonstração de flag <code>RST</code> sugerida no roteiro teórico, usando o WSL, sem depender de portas abertas na internet.</p>
+<h3 id="passo-a-passo-3">Passo a passo</h3>
+<ol>
+<li>No terminal WSL, verifique que nenhuma aplicação está escutando na porta 9999:<pre class="hljs"><code><div>ss -tan | grep 9999
+</div></code></pre>
+</li>
+<li>Inicie a captura no Wireshark, filtrando pela interface <code>Loopback</code> se o tráfego for local ao WSL com o filtro:<pre class="hljs"><code><div>tcp.flags.reset == 1
+</div></code></pre>
+</li>
+<li>No WSL, tente conectar a essa porta fechada:<pre class="hljs"><code><div>nc -v 127.0.0.1 9999
+</div></code></pre>
+</li>
+<li>Observe no Wireshark o pacote de resposta com a flag <code>RST</code> ativada, enviado imediatamente pela pilha TCP local, sem handshake completo.</li>
+<li>Agora, abra um servidor de teste em outro terminal WSL para comparar o comportamento com uma porta <strong>aberta</strong>:<pre class="hljs"><code><div>python3 -m http.server 9999
+</div></code></pre>
+Repita a tentativa de conexão (<code>nc -v 127.0.0.1 9999</code> ou <code>curl http://127.0.0.1:9999</code>) e observe que agora ocorre o handshake completo (<code>SYN</code>/<code>SYN-ACK</code>/<code>ACK</code>) em vez do <code>RST</code>.</li>
+</ol>
+<h3 id="perguntas-para-registrar-no-relatório-3">Perguntas para registrar no relatório</h3>
+<ul>
+<li>Quantos pacotes trafegaram até o <code>RST</code> na tentativa com a porta fechada? Houve handshake completo antes do reset?</li>
+<li>Compare o tempo de resposta (RTT aparente) entre a tentativa com <code>RST</code> e a tentativa com o handshake completo.</li>
+</ul>
+<hr>
+<h2 id="8-checklist-final-e-entrega">8. Checklist Final e Entrega</h2>
+<p>Cada dupla deve entregar um arquivo (PDF, Markdown ou print organizado) contendo:</p>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">Screenshot do handshake completo (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>) com números de sequência absolutos visíveis.</label></li>
+<li><input type="checkbox" id="checkbox1"><label for="checkbox1">Respostas às perguntas das Atividades 1, 2 e 3.</label></li>
+<li><input type="checkbox" id="checkbox2"><label for="checkbox2">Resultado do cálculo de segmentação (Atividade 2).</label></li>
+<li><input type="checkbox" id="checkbox3"><label for="checkbox3">Screenshot do pacote <code>RST</code> da Atividade 4, com a árvore de Flags expandida.</label></li>
+</ul>
+<hr>
+<!-- 
+## 9. Notas para o Professor
+
+- **Gestão de tempo:** se a turma tiver dificuldade em localizar a interface `vEthernet (WSL)` no Wireshark, tenha um plano B: pedir que toda a captura da Atividade 4 seja feita apenas com tráfego do PowerShell contra `localhost`, o que já é suficiente para observar o `RST`.
+- **Risco de rede lenta:** conexões `TIME_WAIT` podem ter tempos configurados baixos em algumas distribuições Linux (poucos segundos), tornando a observação fugaz — oriente os alunos a rodar `ss`/`netstat` em loop rápido (`watch -n 0.5 "ss -tan | grep TIME"` no WSL) para não perder a janela de observação.
+- **Segurança:** o uso de `nc` contra `127.0.0.1` evita qualquer necessidade de abrir portas para a rede externa ou lidar com firewalls institucionais.
+- **Conexão com a próxima aula:** ao final, reforce que o `Window Size` observado na Atividade 2 é a porta de entrada para o assunto da Aula 15 (Controle de Fluxo — `rwnd` — e Controle de Congestionamento — `cwnd`). -->
+
+</body>
+</html>

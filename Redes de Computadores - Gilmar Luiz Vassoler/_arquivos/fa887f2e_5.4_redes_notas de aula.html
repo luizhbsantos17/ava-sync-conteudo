@@ -1,0 +1,497 @@
+<!DOCTYPE html><html><head>
+      <title>5.4_redes_notas de aula</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      <div>
+<h1 id="notas-de-aula-para-os-alunos">Notas de Aula para os Alunos </h1>
+<h2 id="redes-de-computadores">Redes de Computadores </h2>
+<p><strong>Aula módulo 5.4 — Tecnologias de Rede Local (LAN): Evolução do Ethernet, Hubs vs. Switches e Introdução às VLANs</strong></p>
+<p><strong>Curso/Período:</strong> Bacharelado em Sistemas de Informação — 5º semestre</p>
+<p><strong>Sobre esta aula:</strong> você vai ver como a rede local cabeada evoluiu do cabo compartilhado para os switches modernos, como um switch aprende sozinho para onde enviar cada quadro e como as VLANs dividem uma estrutura física em redes lógicas isoladas.</p>
+<hr>
+<h2 id="1-o-que-você-vai-aprender">1. O que você vai aprender </h2>
+<p>Ao final desta aula, você será capaz de:</p>
+<ul>
+<li>descrever a evolução da <strong>Ethernet (IEEE 802.3)</strong>, do meio compartilhado coaxial às redes comutadas de alta velocidade;</li>
+<li>diferenciar <strong>hubs</strong> (camada 1) e <strong>switches</strong> (camada 2);</li>
+<li>explicar a <strong>tabela CAM / tabela MAC</strong> do switch e suas cinco operações: <em>Learning, Flooding, Forwarding, Filtering</em> e <em>Aging</em>;</li>
+<li>contar <strong>domínios de colisão</strong> e <strong>domínios de broadcast</strong> em uma topologia com hubs, switches e roteadores;</li>
+<li>explicar o que é uma <strong>VLAN</strong> e para que serve o cabeçalho <strong>IEEE 802.1Q</strong>;</li>
+<li>diferenciar <strong>portas de acesso</strong> e <strong>portas de tronco</strong>.</li>
+</ul>
+<hr>
+<h2 id="2-por-que-este-assunto-importa">2. Por que este assunto importa? </h2>
+<p>Na anterior você viu que cada placa tem um MAC e que o ARP descobre MACs por meio de broadcasts. Agora você vai conhecer o equipamento que encaminha esses quadros: o <strong>switch</strong>.</p>
+<p>Pense em uma empresa em que os setores de Finanças e de TI usam o mesmo switch físico. Por que um computador de Finanças não "escuta" o tráfego do setor de TI? A resposta envolve duas ideias desta aula: o switch encaminha quadros de forma seletiva, e as VLANs separam logicamente os setores.</p>
+<p>Para quem projeta, implanta ou mantém sistemas, isso é essencial. Servidores de banco de dados, ambientes de homologação e estações de usuários costumam ficar em segmentos diferentes, tanto por <strong>desempenho</strong> quanto por <strong>segurança</strong>.</p>
+<hr>
+<h2 id="3-conceitos-fundamentais">3. Conceitos fundamentais </h2>
+<h3 id="31-evolução-da-ethernet-ieee-8023">3.1 Evolução da Ethernet (IEEE 802.3) </h3>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>10Base5 / 10Base2 → 10Base-T → 100Base-TX → 1000Base-T → 10G / 100G Base-X
+ coaxial            par        Fast Ethernet  Gigabit     fibra / Cat6A / Cat8
+                    trançado   (Cat5)         (Cat6)
+ 10 Mbps            10 Mbps    100 Mbps       1.000 Mbps  10.000 a 100.000 Mbps
+ meio compartilhado  hubs      switches L2    comutação   datacenters e backbones
+                               full-duplex    de alta velocidade
+</code></pre><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Característica marcante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coaxial (10Base5 / 10Base2)</td>
+<td>Meio <strong>compartilhado</strong> por todos os nós</td>
+</tr>
+<tr>
+<td>10Base-T</td>
+<td>Par trançado ligado a <strong>hubs</strong> centrais</td>
+</tr>
+<tr>
+<td>100Base-TX (Fast Ethernet)</td>
+<td><strong>Switches</strong> de camada 2 e <strong>full-duplex</strong></td>
+</tr>
+<tr>
+<td>1000Base-T (Gigabit)</td>
+<td>Comutação em alta velocidade</td>
+</tr>
+<tr>
+<td>10G / 100G</td>
+<td>Fibra e cabos de alta categoria em datacenters e backbones</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Ideia-chave:</strong> a história da Ethernet é a história da saída do meio compartilhado, com disputa e colisões, para a comutação dedicada, com mais desempenho.</p>
+<p><strong>Para verificar:</strong> o roteiro associa o Gigabit Ethernet (1000Base-T) ao cabo Cat6. Na prática, o padrão também opera em cabos de categoria 5e, então convém confirmar a recomendação de cabeamento na referência da disciplina.</p>
+</blockquote>
+<h3 id="32-hub-o-repetidor-da-camada-1">3.2 Hub: o repetidor da camada 1 </h3>
+<p><strong>Definição:</strong> o <strong>hub</strong> opera na <strong>camada 1 (física)</strong>. Quando um sinal chega por uma porta, ele o regenera e o repassa a <strong>todas as outras portas</strong>, sem olhar o MAC de destino.</p>
+<ul>
+<li>Funciona apenas em <strong>half-duplex</strong>, portanto precisa do <strong>CSMA/CD</strong> (Aula 24).</li>
+<li>Todos os nós compartilham a mesma banda e pertencem ao <strong>mesmo domínio de colisão</strong>.</li>
+</ul>
+<p><strong>Analogia da abertura:</strong> o hub é como um <strong>megafone em um auditório</strong>: tudo o que uma pessoa diz é ouvido por todas as demais.</p>
+<h3 id="33-switch-o-comutador-da-camada-2">3.3 Switch: o comutador da camada 2 </h3>
+<p><strong>Definição:</strong> o <strong>switch</strong> opera na <strong>camada 2 (enlace)</strong>. Ele lê o <strong>MAC de destino</strong> do quadro e o encaminha <strong>apenas para a porta</strong> onde esse destino está conectado (<em>unicast forwarding</em>).</p>
+<ul>
+<li>Funciona em <strong>full-duplex</strong>: transmite e recebe ao mesmo tempo em pares independentes. O CSMA/CD é desativado.</li>
+<li>Faz a <strong>microsegmentação</strong>: cada porta é um <strong>domínio de colisão isolado</strong>.</li>
+</ul>
+<p><strong>Analogia:</strong> o switch é como <strong>linhas telefônicas privadas</strong>: cada conversa acontece sem que os outros ouçam.</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Hub</th>
+<th>Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camada</td>
+<td>1 (Física)</td>
+<td>2 (Enlace)</td>
+</tr>
+<tr>
+<td>Critério de repasse</td>
+<td>Nenhum; repete em todas as portas</td>
+<td>MAC de destino</td>
+</tr>
+<tr>
+<td>Duplex</td>
+<td>Half-duplex</td>
+<td>Full-duplex</td>
+</tr>
+<tr>
+<td>Colisões</td>
+<td>Um único domínio de colisão</td>
+<td>Um domínio de colisão por porta</td>
+</tr>
+<tr>
+<td>Uso do CSMA/CD</td>
+<td>Sim</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-a-tabela-cam-e-as-cinco-operações-do-switch">3.4 A tabela CAM e as cinco operações do switch </h3>
+<p>O switch <strong>constrói sozinho</strong> uma tabela na sua memória <strong>CAM</strong> (<em>Content Addressable Memory</em>), associando endereços MAC às portas físicas. Ela também é chamada de <strong>tabela MAC</strong> ou <strong>tabela de endereços MAC</strong>.</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>[ Tabela CAM do Switch ]
++-------------------+--------------+
+| Endereço MAC      | Porta física |
++-------------------+--------------+
+| AA:AA:AA:11:11:11 | Fa0/1        |
+| BB:BB:BB:22:22:22 | Fa0/2        |
+| CC:CC:CC:33:33:33 | Fa0/3        |
++-------------------+--------------+
+</code></pre><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>O que o switch faz</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Learning</strong> (aprendizado)</td>
+<td>Para <strong>todo</strong> quadro recebido, lê o <strong>MAC de origem</strong> e grava a associação [MAC origem ↔ porta de entrada]</td>
+<td>Descobrir onde cada dispositivo está</td>
+</tr>
+<tr>
+<td><strong>2. Flooding</strong> (inundação)</td>
+<td>Se o MAC de destino é <strong>desconhecido</strong> ou é broadcast (<code>FF:FF:FF:FF:FF:FF</code>), envia cópia por <strong>todas as portas, exceto a de entrada</strong></td>
+<td>Garantir que o quadro chegue ao destino</td>
+</tr>
+<tr>
+<td><strong>3. Forwarding</strong> (encaminhamento)</td>
+<td>Se o MAC de destino <strong>está na tabela</strong>, envia o quadro apenas para a porta associada</td>
+<td>Entregar de forma direta e eficiente</td>
+</tr>
+<tr>
+<td><strong>4. Filtering</strong> (filtragem)</td>
+<td>Se origem e destino estão na <strong>mesma porta/segmento</strong>, descarta o quadro</td>
+<td>Não repetir tráfego onde ele já circulou</td>
+</tr>
+<tr>
+<td><strong>5. Aging</strong> (temporização)</td>
+<td>Apaga registros sem tráfego por um período (ex.: 300 s)</td>
+<td>Evitar associações obsoletas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemplo:</strong> o PC 1 (porta Fa0/1) envia um quadro ao PC 2, que ainda não está na tabela.</p>
+<ol>
+<li>O switch <strong>aprende</strong> que o MAC do PC 1 está em Fa0/1.</li>
+<li>Como o destino é desconhecido, faz <strong>flooding</strong> pelas demais portas.</li>
+<li>O PC 2 responde, e o switch <strong>aprende</strong> que o MAC do PC 2 está em Fa0/2.</li>
+<li>Nos quadros seguintes entre os dois, o switch faz <strong>forwarding</strong> direto.</li>
+</ol>
+<p><strong>Conexão com a Aula 25:</strong> o ARP Request usa o MAC de broadcast, o que obriga o switch a fazer flooding por todas as portas. Já o ARP Reply, unicast, é encaminhado diretamente à porta de quem perguntou.</p>
+<h3 id="35-domínio-de-colisão-e-domínio-de-broadcast">3.5 Domínio de colisão e domínio de broadcast </h3>
+<ul>
+<li><strong>Domínio de colisão:</strong> conjunto de dispositivos cujos quadros podem colidir se transmitirem ao mesmo tempo.</li>
+<li><strong>Domínio de broadcast:</strong> conjunto de dispositivos que recebem um quadro de broadcast enviado por qualquer um deles.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Camada</th>
+<th>Domínios de colisão</th>
+<th>Domínios de broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hub</strong></td>
+<td>1</td>
+<td>1 para o hub inteiro</td>
+<td>1 para o hub inteiro</td>
+</tr>
+<tr>
+<td><strong>Switch (sem VLAN)</strong></td>
+<td>2</td>
+<td>1 <strong>por porta</strong> ativa</td>
+<td>1 para o switch inteiro</td>
+</tr>
+<tr>
+<td><strong>Roteador</strong></td>
+<td>3</td>
+<td>1 <strong>por interface</strong></td>
+<td>1 <strong>por interface</strong> (o roteador não repassa broadcasts)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resposta da enquete de abertura:</strong> com 10 computadores em um hub, há 1 domínio de colisão e 1 de broadcast. Com 10 em um switch, há 10 domínios de colisão (um por porta) e 1 de broadcast. O switch isolou as colisões, mas <strong>ainda não</strong> isolou o broadcast.</p>
+<h3 id="36-exercício-resolvido-contando-domínios">3.6 Exercício resolvido: contando domínios </h3>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>[PC A] [PC B]                    [PC C] [PC D]
+   |      |                         |      |
+ +------------+                   +------------+
+ |   HUB 1    |                   |   HUB 2    |
+ +------------+                   +------------+
+        |                                |
+     [Porta 1]                       [Porta 2]
+            \                        /
+           +------------------------+
+           |    SWITCH CENTRAL      |
+           +------------------------+
+                      | [Porta 3]
+              +-----------------+
+              | ROTEADOR BORDA  |
+              +-----------------+
+</code></pre><p><strong>Domínios de colisão:</strong></p>
+<ul>
+<li>Hub 1 + PC A + PC B + Porta 1 do switch → <strong>1</strong></li>
+<li>Hub 2 + PC C + PC D + Porta 2 do switch → <strong>1</strong></li>
+<li>Enlace entre Porta 3 e o roteador → <strong>1</strong></li>
+<li><strong>Total: 3 domínios de colisão.</strong></li>
+</ul>
+<p><strong>Domínios de broadcast (sem VLANs):</strong> o switch e os hubs repassam broadcasts, e o roteador os bloqueia. Na topologia mostrada, <strong>o total é 1 domínio de broadcast</strong>.</p>
+<blockquote>
+<p><strong>Como raciocinar:</strong> para colisões, conte "cada hub inteiro mais sua porta" como 1 e cada porta de switch ligada a um dispositivo único como 1. Para broadcast, conte onde o roteador separa as redes.</p>
+</blockquote>
+<h3 id="37-o-problema-dos-grandes-domínios-de-broadcast">3.7 O problema dos grandes domínios de broadcast </h3>
+<p>Em redes com muitos dispositivos, quadros de broadcast (como o <strong>ARP Request</strong> da Aula 25 ou as mensagens <strong>DHCP</strong> da Aula 20) são replicados por todos os switches.</p>
+<ul>
+<li><strong>Tempestade de broadcast</strong> (<em>broadcast storm</em>): consome a largura de banda dos enlaces e sobrecarrega a CPU dos hosts.</li>
+<li><strong>Segurança:</strong> sem isolamento, qualquer máquina da LAN pode capturar quadros em modo promíscuo ou executar ataques ARP.</li>
+</ul>
+<h3 id="38-vlan-redes-locais-virtuais">3.8 VLAN: redes locais virtuais </h3>
+<p><strong>Definição:</strong> uma <strong>VLAN</strong> (<em>Virtual Local Area Network</em>) é uma <strong>sub-rede lógica criada dentro da estrutura física de switches</strong>. Dispositivos em VLANs diferentes se comportam como se estivessem em switches físicos totalmente separados.</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>            [ Switch físico único ]
+             /                  \
+   (VLAN 10: Vendas)       (VLAN 20: TI)
+   [PC 1] [PC 2]           [PC 3] [PC 4]
+   broadcast isolado       broadcast isolado
+</code></pre><ul>
+<li>O broadcast de uma VLAN <strong>não vaza</strong> para outra.</li>
+<li>Para comunicação entre VLANs é necessário um dispositivo de <strong>camada 3</strong>: um roteador ou um switch layer 3.</li>
+</ul>
+<blockquote>
+<p><strong>Causa e efeito:</strong> VLANs reduzem o domínio de broadcast → menos tráfego desnecessário e menor exposição → melhor desempenho e segurança.</p>
+</blockquote>
+<p><strong>Voltando à pergunta inicial:</strong> o computador de Finanças não vê o tráfego da TI no mesmo switch porque os setores estão em VLANs diferentes, ou seja, em domínios de broadcast distintos.</p>
+<h3 id="39-ieee-8021q-etiquetagem-de-quadros">3.9 IEEE 802.1Q: etiquetagem de quadros </h3>
+<p>Quando o tráfego de várias VLANs precisa passar pelo mesmo cabo entre dois switches, o quadro precisa informar a qual VLAN pertence. O padrão <strong>IEEE 802.1Q</strong> insere um campo de <strong>4 bytes</strong> (a <em>tag</em>) no cabeçalho Ethernet.</p>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>Quadro padrão:  [ MAC Dest | MAC Orig | Type | Dados | FCS ]
+Quadro 802.1Q:  [ MAC Dest | MAC Orig | Tag 802.1Q (4 B) | Type | Dados | FCS ]
+                                         |
+                       TPID: 0x8100 + Prioridade (3 bits) + VLAN ID (12 bits)
+</code></pre><ul>
+<li><strong>VLAN ID (12 bits):</strong> permite 2¹² = 4096 valores, dos quais os IDs de <strong>1 a 4094</strong> são utilizáveis.</li>
+</ul>
+<h3 id="310-portas-de-acesso-e-portas-de-tronco">3.10 Portas de acesso e portas de tronco </h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Porta de acesso (<em>access</em>)</th>
+<th>Porta de tronco (<em>trunk</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conecta</strong></td>
+<td>Dispositivos finais (PCs, impressoras, servidores)</td>
+<td>Switch ↔ switch, ou switch ↔ roteador</td>
+</tr>
+<tr>
+<td><strong>VLANs</strong></td>
+<td><strong>Uma única</strong> VLAN</td>
+<td><strong>Várias</strong> VLANs simultaneamente</td>
+</tr>
+<tr>
+<td><strong>Quadros</strong></td>
+<td>Sem etiqueta (<em>untagged</em>)</td>
+<td>Com etiqueta 802.1Q (<em>tagged</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>O roteiro descreve que, na porta de acesso, o switch insere a tag ao receber e a remove ao entregar ao host final. Para fins práticos, pense assim: o host não conhece VLANs, e a etiqueta só viaja entre equipamentos de rede, pelos troncos.</p>
+<blockquote>
+<p><strong>Atenção (VLAN nativa):</strong> em troncos 802.1Q existe a <strong>VLAN nativa</strong> (por padrão, a VLAN 1 em switches Cisco). O tráfego dela passa pelo tronco <strong>sem etiqueta</strong>. Esse é um detalhe comum em questões conceituais.</p>
+</blockquote>
+<h3 id="311-configuração-básica-em-um-switch-cisco-exemplo">3.11 Configuração básica em um switch Cisco (exemplo) </h3>
+<pre data-role="codeBlock" data-info="text" class="language-text text"><code>! Criando as VLANs
+Switch# configure terminal
+Switch(config)# vlan 10
+Switch(config-vlan)# name VENDAS
+Switch(config-vlan)# exit
+Switch(config)# vlan 20
+Switch(config-vlan)# name TI
+Switch(config-vlan)# exit
+
+! Porta de acesso para um PC
+Switch(config)# interface FastEthernet 0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+Switch(config-if)# exit
+
+! Porta de tronco entre switches
+Switch(config)# interface GigabitEthernet 0/1
+Switch(config-if)# switchport mode trunk
+Switch(config-if)# switchport trunk allowed vlan 10,20
+</code></pre><p><strong>Lendo o exemplo:</strong> primeiro as VLANs são criadas e nomeadas. Em seguida, a interface do PC é colocada em modo <em>access</em> na VLAN 10. Por fim, a interface entre switches é definida como <em>trunk</em>, liberando apenas as VLANs 10 e 20. Para ver a tabela CAM preenchida durante os testes, use <code>show mac address-table</code>.</p>
+<hr>
+<h2 id="4-redes-de-computadores-sob-a-perspectiva-de-sistemas-de-informação">4. Redes de Computadores sob a perspectiva de Sistemas de Informação </h2>
+<ul>
+<li><strong>Infraestrutura de TI:</strong> a rede local é a base física de escritórios, laboratórios e datacenters. Escolher entre hub e switch, ou entre rede plana e VLANs, define o desempenho e a organização do ambiente.</li>
+<li><strong>Servidores e bancos de dados:</strong> colocar servidores de aplicação e banco de dados em VLANs separadas das estações de usuários limita quem pode alcançá-los diretamente.</li>
+<li><strong>Segurança:</strong> VLANs reduzem o alcance de ataques baseados em broadcast, como o ARP Spoofing da Aula 25, e limitam a captura de tráfego em modo promíscuo. Elas não substituem outras defesas, já que a comunicação entre VLANs passa por um dispositivo de camada 3 que pode aplicar regras.</li>
+<li><strong>Desempenho:</strong> menos domínios de colisão e domínios de broadcast menores significam menos disputa por banda e menos processamento inútil nos hosts.</li>
+<li><strong>Aplicações, APIs e sistemas distribuídos:</strong> serviços que se comunicam dentro de uma VLAN contam com um enlace comutado, rápido e previsível. Entre VLANs, o tráfego passa pelo roteamento.</li>
+<li><strong>Nuvem:</strong> os conceitos de segmentação em sub-redes lógicas que você vê aqui reaparecem em redes virtuais de provedores de nuvem. Entendê-los ajuda a projetar arquiteturas em camadas.</li>
+</ul>
+<blockquote>
+<p><strong>Mensagem central:</strong> hubs, switches e VLANs não são "assunto de cabeamento". Eles definem quem se comunica com quem, com que desempenho e com que nível de isolamento.</p>
+</blockquote>
+<hr>
+<h2 id="5-o-que-você-deve-saber-ao-final-da-aula">5. O que você deve saber ao final da aula </h2>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo descrever a evolução da Ethernet, do coaxial compartilhado aos switches de alta velocidade.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo diferenciar hub e switch quanto à camada, ao critério de repasse e ao duplex.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar por que o switch desativa o CSMA/CD.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo descrever Learning, Flooding, Forwarding, Filtering e Aging.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo acompanhar como a tabela CAM é preenchida a partir de uma troca de quadros.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo diferenciar domínio de colisão de domínio de broadcast.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo contar os domínios de uma topologia com hubs, switches e roteador.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar o que é uma VLAN e por que ela melhora desempenho e segurança.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo explicar o que o cabeçalho 802.1Q acrescenta ao quadro.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Consigo diferenciar porta de acesso de porta de tronco.</li>
+</ul>
+<hr>
+<h2 id="6-para-pensar">6. Para pensar </h2>
+<ol>
+<li>Um switch acaba de ser ligado e sua tabela CAM está vazia. Descreva o que acontece com o primeiro quadro enviado de um PC a outro e como a tabela evolui.</li>
+<li>Por que um switch resolve o problema das colisões, mas não resolve, sozinho, o problema do broadcast?</li>
+<li>Uma empresa tem apenas um switch físico, com servidores de banco de dados e estações de usuários. Como as VLANs poderiam reduzir riscos sem comprar novos equipamentos? O que continuaria necessário para os dois grupos se comunicarem?</li>
+<li>Por que o enlace entre dois switches que transportam várias VLANs precisa de etiquetagem, enquanto o enlace até um PC não precisa?</li>
+<li>Se a entrada de um host expirar da tabela CAM por inatividade, o que acontece com o próximo quadro destinado a ele? Que impacto isso tem na rede?</li>
+</ol>
+<hr>
+<h2 id="7-resumo-da-aula">7. Resumo da aula </h2>
+<ul>
+<li>A Ethernet evoluiu do cabo coaxial compartilhado para a comutação em alta velocidade.</li>
+<li>O hub opera na camada 1, repete o sinal em todas as portas e é half-duplex.</li>
+<li>O switch opera na camada 2, encaminha pelo MAC de destino e é full-duplex.</li>
+<li>No switch, cada porta é um domínio de colisão isolado.</li>
+<li>A tabela CAM associa MACs a portas e é construída automaticamente.</li>
+<li>As cinco operações do switch são Learning, Flooding, Forwarding, Filtering e Aging.</li>
+<li>Domínio de colisão e domínio de broadcast são conceitos diferentes.</li>
+<li>Um hub forma 1 domínio de colisão; um switch forma 1 por porta; um roteador, 1 por interface.</li>
+<li>Um switch sem VLAN forma um único domínio de broadcast.</li>
+<li>Grandes domínios de broadcast geram tempestades e riscos de segurança.</li>
+<li>Uma VLAN é uma sub-rede lógica dentro da estrutura física de switches.</li>
+<li>O padrão 802.1Q insere uma tag de 4 bytes com VLAN ID de 12 bits.</li>
+<li>Portas de acesso conectam dispositivos finais e portas de tronco transportam várias VLANs.</li>
+<li>Entre VLANs, a comunicação exige um dispositivo de camada 3.</li>
+</ul>
+<p><em>Na próxima aula (Aula 27), você vai ver como os conceitos de enlace se aplicam ao ar: Redes Sem Fio (Wi-Fi, IEEE 802.11), modos de operação e segurança.</em></p>
+<hr>
+<h2 id="8-glossário">8. Glossário </h2>
+<table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IEEE 802.3</strong></td>
+<td>Padrão da tecnologia Ethernet</td>
+</tr>
+<tr>
+<td><strong>Hub</strong></td>
+<td>Repetidor de camada 1 que reenvia o sinal a todas as portas</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>Equipamento de camada 2 que encaminha quadros com base no MAC de destino</td>
+</tr>
+<tr>
+<td><strong>Half-duplex / Full-duplex</strong></td>
+<td>Transmissão em um sentido por vez / nos dois sentidos ao mesmo tempo</td>
+</tr>
+<tr>
+<td><strong>Microsegmentação</strong></td>
+<td>Isolamento de cada porta do switch como um domínio de colisão próprio</td>
+</tr>
+<tr>
+<td><strong>Tabela CAM / MAC</strong></td>
+<td>Tabela do switch que relaciona MACs a portas</td>
+</tr>
+<tr>
+<td><strong>Learning</strong></td>
+<td>Aprendizado do MAC de origem e da porta de entrada</td>
+</tr>
+<tr>
+<td><strong>Flooding</strong></td>
+<td>Envio de cópia do quadro por todas as portas, exceto a de entrada</td>
+</tr>
+<tr>
+<td><strong>Forwarding</strong></td>
+<td>Encaminhamento do quadro à porta associada ao destino</td>
+</tr>
+<tr>
+<td><strong>Filtering</strong></td>
+<td>Descarte do quadro quando origem e destino estão na mesma porta</td>
+</tr>
+<tr>
+<td><strong>Aging</strong></td>
+<td>Remoção de entradas inativas da tabela</td>
+</tr>
+<tr>
+<td><strong>Domínio de colisão</strong></td>
+<td>Conjunto de dispositivos cujos quadros podem colidir</td>
+</tr>
+<tr>
+<td><strong>Domínio de broadcast</strong></td>
+<td>Conjunto de dispositivos que recebem o mesmo broadcast</td>
+</tr>
+<tr>
+<td><strong>Tempestade de broadcast</strong></td>
+<td>Excesso de broadcasts que sobrecarrega links e hosts</td>
+</tr>
+<tr>
+<td><strong>VLAN</strong></td>
+<td>Rede local virtual: sub-rede lógica dentro de switches físicos</td>
+</tr>
+<tr>
+<td><strong>IEEE 802.1Q</strong></td>
+<td>Padrão de etiquetagem de quadros para VLANs (tag de 4 bytes)</td>
+</tr>
+<tr>
+<td><strong>Porta de acesso</strong></td>
+<td>Porta de uma única VLAN, para dispositivos finais, com quadros sem etiqueta</td>
+</tr>
+<tr>
+<td><strong>Porta de tronco</strong></td>
+<td>Porta que transporta várias VLANs com quadros etiquetados</td>
+</tr>
+<tr>
+<td><strong>VLAN nativa</strong></td>
+<td>VLAN cujo tráfego passa pelo tronco sem etiqueta</td>
+</tr>
+<tr>
+<td><strong>Switch layer 3</strong></td>
+<td>Switch com capacidade de roteamento entre VLANs</td>
+</tr>
+</tbody>
+</table>
+</div>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
